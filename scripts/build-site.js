@@ -97,8 +97,8 @@ const PAGES = {
   privacy: {
     tpl: 'privacy_page/code.html',
     title: { en: 'Privacy Policy: How Ecodemia Handles Data', de: 'Datenschutzerklärung | Ecodemia' },
-    desc: { en: 'Ecodemia privacy policy under the GDPR: no cookies for readers, no analytics or advertising, no forms. What our host processes and what rights you have.',
-            de: 'Datenschutz bei Ecodemia nach DSGVO: keine Cookies für Lesende, keine Analyse- oder Werbedienste, keine Formulare. Was der Hoster verarbeitet, Ihre Rechte.' },
+    desc: { en: 'Ecodemia privacy policy under the GDPR: no cookies for readers, no analytics or ads. What our host and Stripe process for payments, and your rights.',
+            de: 'Datenschutz bei Ecodemia nach DSGVO: keine Cookies für Lesende, keine Analyse- oder Werbedienste. Was Hoster und Stripe verarbeiten, Ihre Rechte.' },
   },
   support: {
     tpl: 'support_page/code.html',

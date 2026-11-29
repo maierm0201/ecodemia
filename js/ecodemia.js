@@ -36,7 +36,7 @@
       live: 'Live', about: 'About', home: 'Home', menu: 'Menu', close: 'Close',
       tagline: 'Independent, bilingual reporting on climate, nature and the energy transition. Every article lists its sources.',
       sections: 'Sections', aboutHead: 'About', aboutUs: 'About Ecodemia', standards: 'Editorial standards',
-      corrections: 'Corrections', privacy: 'Privacy', terms: 'Terms of use', imprint: 'Imprint',
+      corrections: 'Corrections', privacy: 'Privacy', terms: 'Terms of use', imprint: 'Imprint', support: 'Support us', supportShort: 'Support',
       minRead: 'min read', sources: 'sources', source: 'source', checked: 'Checked', updated: 'Updated', published: 'Published',
     },
     de: {
@@ -44,7 +44,7 @@
       live: 'Aktuell', about: 'Über uns', home: 'Startseite', menu: 'Menü', close: 'Schließen',
       tagline: 'Unabhängige, zweisprachige Berichterstattung über Klima, Natur und Energiewende. Jeder Artikel nennt seine Quellen.',
       sections: 'Rubriken', aboutHead: 'Über uns', aboutUs: 'Über Ecodemia', standards: 'Redaktionelle Standards',
-      corrections: 'Korrekturen', privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', imprint: 'Impressum',
+      corrections: 'Korrekturen', privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', imprint: 'Impressum', support: 'Unterstützen', supportShort: 'Unterstützen',
       minRead: 'Min. Lesezeit', sources: 'Quellen', source: 'Quelle', checked: 'Geprüft', updated: 'Aktualisiert', published: 'Veröffentlicht',
     },
   };
@@ -160,6 +160,7 @@
       '<header class="masthead"><div class="wrap">' +
         '<a class="logo" href="' + href('home') + '" aria-label="' + (isDE ? 'Ecodemia, Startseite' : 'Ecodemia, home') + '">eco<b>demia</b></a>' +
         '<nav class="nav" aria-label="Sections">' + navLinks + '</nav>' +
+        '<a class="nav-support" href="' + href('support') + '"' + (current === 'support' ? ' aria-current="page"' : '') + '>' + esc(t('supportShort')) + '</a>' +
         '<button type="button" class="menu-btn" aria-label="' + esc(t('menu')) + '" aria-expanded="false" aria-controls="eco-drawer">' + MENU_SVG + '</button>' +
       '</div></header>';
     // The masthead must be a direct child of body for position: sticky to span the page
@@ -179,6 +180,7 @@
       '<nav aria-label="Sections"><a href="' + href('home') + '"><i style="background:var(--ink)"></i>' + esc(t('home')) + '</a>' +
         NAV.map(n => '<a href="' + n.href + '"' + (n.cat ? ' data-cat="' + n.cat + '"' : '') + '><i' + (n.cat ? '' : ' style="background:var(--rule)"') + '></i>' + esc(t(n.key)) + '</a>').join('') +
       '</nav>' +
+      '<a class="nav-support drawer-support" href="' + href('support') + '">' + esc(t('support')) + '</a>' +
       '<div class="drawer-foot"><span>© 2026 Ecodemia</span>' + langToggle() + '</div>';
     const scrim = document.createElement('div');
     scrim.className = 'scrim'; scrim.hidden = true;
@@ -206,7 +208,7 @@
         '</ul></div>' +
         '<div><span class="label">' + esc(t('aboutHead')) + '</span><ul>' +
           li(href('about'), t('aboutUs')) + li(href('about') + '#standards', t('standards')) + li(href('about') + '#corrections', t('corrections')) +
-          li(href('imprint'), t('imprint')) + li(href('privacy'), t('privacy')) +
+          li(href('support'), t('support')) + li(href('imprint'), t('imprint')) + li(href('privacy'), t('privacy')) +
           li(href('terms'), t('terms')) +
         '</ul></div>' +
       '</div><div class="footer-base"><div class="wrap"><span>© 2026 Ecodemia</span>' + langToggle() + '</div></div></footer>';
