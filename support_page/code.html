@@ -98,7 +98,7 @@
   // Stripe customer portal login links (Stripe → Settings → Billing → Customer portal).
   // Not secret. The live site uses the live link (empty until it exists: the "manage"
   // link then stays hidden); previews and local tests use the sandbox link.
-  var PORTAL_LIVE = '';
+  var PORTAL_LIVE = 'https://billing.stripe.com/p/login/aFa3cvauh7IdcSBazS9fW00';
   var PORTAL_TEST = 'https://billing.stripe.com/p/login/test_4gM3cvbBJ94c03BcTy9IQ00';
   var PORTAL_URL = /^(www\.)?ecodemia\.org$/.test(location.hostname) ? PORTAL_LIVE : PORTAL_TEST;
   var MIN = 3, MAX = 400;
