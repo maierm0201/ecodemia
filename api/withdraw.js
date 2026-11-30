@@ -29,7 +29,12 @@ async function send(mail) {
   const res = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: { 'api-key': process.env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(Object.assign({ sender: { name: 'Ecodemia', email: process.env.WITHDRAW_FROM } }, mail)),
+    // Own List-Unsubscribe header: Brevo's would put the recipient on its block list,
+    // and later withdrawal emails to that address would not be delivered
+    body: JSON.stringify(Object.assign({
+      sender: { name: 'Ecodemia', email: process.env.WITHDRAW_FROM },
+      headers: { 'List-Unsubscribe': '<mailto:' + INBOX + '?subject=unsubscribe>' },
+    }, mail)),
     signal: AbortSignal.timeout(8000),
   });
   if (!res.ok) throw new Error('mail ' + res.status);
