@@ -40,6 +40,38 @@ async function send(mail) {
   if (!res.ok) throw new Error('mail ' + res.status);
 }
 
+// Brevo silently drops emails to addresses on its block list (for example after somebody
+// clicked "unsubscribe"), so the list is handled before sending. Our own inbox is taken off
+// the list; other people's addresses never are, they are only reported to us.
+async function brevo(method, path) {
+  const res = await fetch('https://api.brevo.com/v3' + path, {
+    method,
+    headers: { 'api-key': process.env.BREVO_API_KEY, Accept: 'application/json' },
+    signal: AbortSignal.timeout(5000),
+  });
+  if (!res.ok && res.status !== 404) throw new Error('blocklist ' + res.status);
+  return res;
+}
+async function unblockInbox() {
+  try { await brevo('DELETE', '/smtp/blockedContacts/' + encodeURIComponent(INBOX)); }
+  catch (err) { console.error('withdrawal inbox check:', err.message); }
+}
+// true / false, or null if the list could not be read. Newest 500 entries.
+async function isBlocked(email) {
+  try {
+    for (let offset = 0; offset < 500; offset += 100) {
+      const data = await (await brevo('GET', '/smtp/blockedContacts?limit=100&sort=desc&offset=' + offset)).json();
+      const list = data.contacts || [];
+      if (list.some(c => String(c.email || '').toLowerCase() === email.toLowerCase())) return true;
+      if (list.length < 100) break;
+    }
+    return false;
+  } catch (err) {
+    console.error('withdrawal block list:', err.message);
+    return null;
+  }
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -65,16 +97,23 @@ module.exports = async (req, res) => {
     : 'I hereby withdraw from my contract for supporting Ecodemia.\n\n' +
       'Name: ' + name + '\nEmail: ' + email + '\nContract: ' + contract + '\nReceived: ' + at;
 
+  const [blocked] = await Promise.all([isBlocked(email), unblockInbox()]);
+  const note = blocked === true
+    ? 'ACTION NEEDED: the address is blocked at Brevo, so NO acknowledgement was sent. Please send it by hand now.'
+    : blocked === null
+      ? 'Acknowledgement is sent automatically, but the Brevo block list could not be checked: please make sure it was delivered.'
+      : 'Acknowledgement is sent automatically.';
+
   try {
     await send({ to: [{ email: INBOX }], replyTo: { email, name }, subject: 'Widerruf / withdrawal: ' + contract,
-      textContent: statement + '\n\nRefund within 14 days (Stripe). Acknowledgement is sent automatically.' });
+      textContent: statement + '\n\nRefund within 14 days (Stripe) and cancel the subscription. ' + note });
   } catch (err) {
     console.error('withdrawal not delivered:', err.message);
     return reply(res, 502, { error: 'mail' });
   }
 
-  let ack = true;
-  try {
+  let ack = blocked !== true;
+  if (ack) try {
     await send({ to: [{ email }], replyTo: { email: INBOX, name: 'Ecodemia' },
       subject: de ? 'Eingangsbestätigung Ihres Widerrufs' : 'Confirmation of receipt of your withdrawal',
       textContent: (de
@@ -86,6 +125,8 @@ module.exports = async (req, res) => {
   } catch (err) {
     console.error('withdrawal acknowledgement failed:', err.message);
     ack = false;
+    await send({ to: [{ email: INBOX }], subject: 'ACTION NEEDED, withdrawal without acknowledgement: ' + contract,
+      textContent: 'The automatic acknowledgement could not be sent. Please send it by hand now.\n\n' + statement }).catch(() => {});
   }
   return reply(res, 200, { at, ack });
 };
