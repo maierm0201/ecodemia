@@ -114,6 +114,20 @@ const PAGES = {
     desc: { en: 'Terms for using Ecodemia and for supporting it with a payment via Stripe: monthly or one-time, cancel any time, 14-day withdrawal right and full refunds.',
             de: 'Bedingungen für die Nutzung von Ecodemia und Unterstützung per Zahlung über Stripe: monatlich oder einmalig, jederzeit kündbar, 14 Tage Rücktrittsrecht.' },
   },
+  service: {
+    tpl: 'service_page/code.html',
+    title: { en: 'Customer Support: Payments and Contact | Ecodemia', de: 'Kundenservice: Zahlungen und Kontakt | Ecodemia' },
+    ogTitle: { en: 'Customer support', de: 'Kundenservice' },
+    desc: { en: 'Help with payments to Ecodemia: manage or cancel monthly support, invoices, refunds and withdrawal. Contact us by email or phone in English or German.',
+            de: 'Hilfe zu Zahlungen an Ecodemia: monatliche Unterstützung ändern oder kündigen, Rechnungen, Erstattung und Widerruf. Kontakt per E-Mail oder Telefon.' },
+  },
+  withdraw: {
+    tpl: 'withdraw_page/code.html', noindex: true,
+    title: { en: 'Withdraw from Your Contract Online | Ecodemia', de: 'Vertrag online widerrufen | Ecodemia' },
+    ogTitle: { en: 'Withdraw from contract', de: 'Vertrag widerrufen' },
+    desc: { en: 'Withdraw online from your support contract with Ecodemia within 14 days, without giving a reason. You receive a confirmation of receipt by email at once.',
+            de: 'Widerrufen Sie Ihre Unterstützung von Ecodemia innerhalb von 14 Tagen online und ohne Angabe von Gründen. Die Bestätigung kommt sofort per E-Mail.' },
+  },
   thanks: {
     tpl: 'thanks_page/code.html', noindex: true,
     title: { en: 'Thank You for Supporting Ecodemia | Ecodemia', de: 'Danke für Ihre Unterstützung | Ecodemia' },

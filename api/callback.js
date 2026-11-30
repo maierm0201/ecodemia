@@ -4,6 +4,7 @@
 // The token is only ever posted to the site's own origins, never to '*', so a
 // foreign page that opens this popup cannot receive it.
 const crypto = require('crypto');
+const { siteOrigin } = require('./_shared.js');
 
 const ALLOWED_ORIGINS = ['https://www.ecodemia.org', 'https://ecodemia.org'];
 
@@ -19,9 +20,7 @@ function sameString(a, b) {
 
 module.exports = async (req, res) => {
   const { code, state } = req.query;
-  const proto  = req.headers['x-forwarded-proto'] || 'https';
-  const host   = req.headers['x-forwarded-host'] || req.headers.host;
-  const self   = `${proto}://${host}`;
+  const self   = siteOrigin(req);
   const allowed = ALLOWED_ORIGINS.includes(self) ? ALLOWED_ORIGINS : ALLOWED_ORIGINS.concat(self);
 
   res.setHeader('Set-Cookie', 'ecodemia_oauth_state=; Path=/api; Max-Age=0; HttpOnly; Secure; SameSite=Lax');
@@ -42,6 +41,7 @@ module.exports = async (req, res) => {
     const response = await fetch('https://github.com/login/oauth/access_token', {
       method:  'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      signal:  AbortSignal.timeout(10000),
       body: JSON.stringify({
         client_id:     'Ov23li6AkXpqvY0oYJym',
         client_secret: process.env.GITHUB_CLIENT_SECRET,
@@ -58,7 +58,9 @@ module.exports = async (req, res) => {
     errorMsg = 'Server error during token exchange';
   }
 
+  const nonce = crypto.randomBytes(16).toString('base64');
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.setHeader('Content-Security-Policy', "default-src 'none'; script-src 'nonce-" + nonce + "'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'");
 
   // Decap CMS handshake: the popup announces itself, the CMS answers, and the
   // popup replies with the result, but only to an allowed origin.
@@ -66,7 +68,7 @@ module.exports = async (req, res) => {
     ? 'authorization:github:error:' + JSON.stringify({ error: errorMsg })
     : 'authorization:github:success:' + JSON.stringify({ token, provider: 'github' });
 
-  res.end(`<!DOCTYPE html><html><body><script>
+  res.end(`<!DOCTYPE html><html><body><script nonce="${nonce}">
 (function () {
   var ALLOWED = ${JSON.stringify(allowed)};
   var PAYLOAD = ${JSON.stringify(payload).replace(/</g, '\\u003c')};

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Customer support</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/brand/favicon/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/brand/favicon/favicon-16x16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/assets/brand/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Ecodemia (English)" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Ecodemia (Deutsch)" href="/feed-de.xml">
+<meta name="theme-color" content="#0b3d2b">
+<meta name="description" content="Customer support.">
+<link rel="stylesheet" href="/css/ecodemia.css">
+</head>
+<body data-page="service">
+<div id="site-header"></div>
+
+<main class="wrap">
+  <header class="page-head">
+    <span class="label" data-en="Help" data-de="Hilfe">Help</span>
+    <h1 data-en="Customer support" data-de="Kundenservice">Customer support</h1>
+  </header>
+
+  <div class="page-body prose">
+    <!-- ───────────── DEUTSCH ───────────── -->
+    <div data-lang-block="de">
+      <p>Hier finden Sie Hilfe zu Ihren Zahlungen an Ecodemia. Wenn Sie Ecodemia neu unterstützen möchten, geht es hier zur Seite <a href="/support">Unterstützen</a>.</p>
+
+      <h2 id="kontakt">Kontakt</h2>
+      <p>E-Mail: <a href="mailto:info@ecodemia.org">info@ecodemia.org</a><br>Telefon: <a href="tel:+436787836598">+43 678 7836598</a><br>Michael Maier, Ecodemia, Stiftingtalstraße 71/7, 8010 Graz, Österreich</p>
+      <p>Bitte nennen Sie die E-Mail-Adresse, die Sie bei der Zahlung angegeben haben, und wenn möglich die Rechnungsnummer. Schicken Sie uns keine Karten- oder Kontodaten.</p>
+
+      <h2 id="verwalten">Monatliche Unterstützung ändern oder kündigen</h2>
+      <p>Betrag und Zahlungsmittel ändern, Rechnungen abrufen oder kündigen können Sie jederzeit selbst im Kundenportal von Stripe. Sie melden sich mit der E-Mail-Adresse Ihrer Zahlung an. Eine Kündigung wirkt zum Ende des laufenden Abrechnungsmonats.</p>
+      <p><a class="portal-link" href="https://billing.stripe.com/p/login/aFa3cvauh7IdcSBazS9fW00">Unterstützung verwalten</a></p>
+
+      <h2 id="rechnung">Rechnung und Beleg</h2>
+      <p>Rechnung und Beleg kommen per E-Mail, sobald die Zahlung bestätigt ist; bei SEPA-Lastschrift kann das einige Werktage dauern. Sehen Sie bitte auch im Spam-Ordner nach. Fehlt etwas, schreiben Sie uns.</p>
+
+      <h2 id="widerruf">Widerruf und Erstattung</h2>
+      <p>Innerhalb von 14 Tagen nach Vertragsabschluss können Sie ohne Angabe von Gründen zurücktreten: <a href="/withdraw">Vertrag widerrufen</a>. Außerdem erstatten wir jede einzelne Zahlung, wenn Sie uns innerhalb von 14 Tagen danach schreiben. Einzelheiten stehen in den <a href="/terms#ruecktritt">Nutzungsbedingungen</a>.</p>
+
+      <h2 id="beschwerden">Beschwerden und andere Anliegen</h2>
+      <p>Beschwerden zu Zahlungen richten Sie bitte an die oben genannte Adresse. Hinweise auf Fehler in Artikeln behandeln wir nach unserer <a href="/about#corrections">Korrekturrichtlinie</a>; Fragen zum Datenschutz beantwortet die <a href="/privacy">Datenschutzerklärung</a>.</p>
+    </div>
+
+    <!-- ───────────── ENGLISH ───────────── -->
+    <div data-lang-block="en" hidden>
+      <p>Help with your payments to Ecodemia. If you would like to start supporting Ecodemia, go to the <a href="/support">Support us</a> page.</p>
+
+      <h2 id="contact">Contact</h2>
+      <p>Email: <a href="mailto:info@ecodemia.org">info@ecodemia.org</a><br>Phone: <a href="tel:+436787836598">+43 678 7836598</a><br>Michael Maier, Ecodemia, Stiftingtalstraße 71/7, 8010 Graz, Austria</p>
+      <p>Please tell us the email address you used for the payment and, if possible, the invoice number. Do not send us any card or bank details.</p>
+
+      <h2 id="manage">Change or cancel monthly support</h2>
+      <p>You can change the amount and payment method, download invoices or cancel at any time yourself in Stripe's customer portal. Sign in with the email address you used for the payment. A cancellation takes effect at the end of the current billing month.</p>
+      <p><a class="portal-link" href="https://billing.stripe.com/p/login/aFa3cvauh7IdcSBazS9fW00">Manage your support</a></p>
+
+      <h2 id="invoice">Invoice and receipt</h2>
+      <p>The invoice and receipt arrive by email once the payment is confirmed; with SEPA direct debit this can take several business days. Please also check your spam folder. If something is missing, write to us.</p>
+
+      <h2 id="withdrawal">Withdrawal and refunds</h2>
+      <p>Within 14 days of concluding the contract you can withdraw without giving a reason: <a href="/withdraw">Withdraw from contract</a>. We also refund any single payment if you write to us within 14 days of it. Details are in the <a href="/terms#withdrawal">terms of use</a>.</p>
+
+      <h2 id="complaints">Complaints and other questions</h2>
+      <p>Please send complaints about payments to the address above. We handle errors in articles under our <a href="/about#corrections">corrections policy</a>; questions about data protection are answered in the <a href="/privacy">privacy policy</a>.</p>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/js/routes.js"></script>
+<script src="/js/ecodemia.js"></script>
+<script>
+(function () {
+  'use strict';
+  var isDE = window.Eco.isDE;
+  document.querySelectorAll('[data-lang-block]').forEach(function (el) { el.hidden = el.getAttribute('data-lang-block') !== (isDE ? 'de' : 'en'); });
+  document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute(isDE ? 'data-de' : 'data-en'); });
+}());
+</script>
+</body>
+</html>

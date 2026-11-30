@@ -2,16 +2,15 @@
 // A random `state` value is stored in a short-lived cookie and checked again in
 // api/callback.js, so a login can only finish in the browser that started it.
 const crypto = require('crypto');
+const { siteOrigin } = require('./_shared.js');
 
 module.exports = (req, res) => {
-  const proto = req.headers['x-forwarded-proto'] || 'https';
-  const host  = req.headers['x-forwarded-host'] || req.headers.host;
   const state = crypto.randomBytes(24).toString('hex');
 
   const params = new URLSearchParams({
     client_id:    'Ov23li6AkXpqvY0oYJym',
-    redirect_uri: `${proto}://${host}/api/callback`,
-    scope:        'repo',
+    redirect_uri: siteOrigin(req) + '/api/callback',
+    scope:        'public_repo',
     state,
   });
 

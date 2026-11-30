@@ -2,3 +2,5 @@ node_modules/
 .stackbit/
 .claude/
 dist/
+# Private drafts and audits: never publish
+editorial/

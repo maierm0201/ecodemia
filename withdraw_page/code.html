@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Withdraw from contract</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/brand/favicon/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/brand/favicon/favicon-16x16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/assets/brand/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0b3d2b">
+<meta name="description" content="Withdraw from contract.">
+<link rel="stylesheet" href="/css/ecodemia.css">
+</head>
+<body data-page="withdraw">
+<div id="site-header"></div>
+
+<main class="wrap">
+  <header class="page-head">
+    <span class="label" data-en="Right of withdrawal" data-de="Rücktrittsrecht">Right of withdrawal</span>
+    <h1 data-en="Withdraw from contract" data-de="Vertrag widerrufen">Withdraw from contract</h1>
+    <p class="stand support-lede" data-en="You can withdraw from your support contract within 14 days without giving a reason. You will receive a confirmation of receipt by email immediately." data-de="Sie können Ihren Unterstützungsvertrag innerhalb von 14 Tagen ohne Angabe von Gründen widerrufen. Sie erhalten sofort eine Eingangsbestätigung per E-Mail.">You can withdraw from your support contract within 14 days without giving a reason. You will receive a confirmation of receipt by email immediately.</p>
+  </header>
+
+  <form class="support-box withdraw-form" id="withdraw-form" novalidate>
+    <p class="withdraw-field">
+      <label for="w-name" class="label" data-en="Your name" data-de="Ihr Name">Your name</label>
+      <input type="text" id="w-name" name="name" autocomplete="name" maxlength="100" required>
+    </p>
+    <p class="withdraw-field">
+      <label for="w-email" class="label" data-en="Email address (as used for the payment)" data-de="E-Mail-Adresse (wie bei der Zahlung)">Email address (as used for the payment)</label>
+      <input type="email" id="w-email" name="email" autocomplete="email" maxlength="200" required>
+    </p>
+    <p class="withdraw-field">
+      <label for="w-contract" class="label" data-en="Which contract? Invoice number, or date and amount" data-de="Welcher Vertrag? Rechnungsnummer oder Datum und Betrag">Which contract? Invoice number, or date and amount</label>
+      <input type="text" id="w-contract" name="contract" maxlength="150" required>
+    </p>
+    <p class="withdraw-hp" aria-hidden="true"><label for="w-site">Website</label><input type="text" id="w-site" name="website" tabindex="-1" autocomplete="off"></p>
+    <p class="support-note" data-en="By clicking the button you declare that you withdraw from this contract. The confirmation is sent to the email address above." data-de="Mit dem Klick auf die Schaltfläche erklären Sie den Widerruf dieses Vertrags. Die Bestätigung geht an die oben angegebene E-Mail-Adresse.">By clicking the button you declare that you withdraw from this contract. The confirmation is sent to the email address above.</p>
+    <button type="submit" class="support-cta" id="w-submit" data-en="Confirm withdrawal" data-de="Widerruf bestätigen">Confirm withdrawal</button>
+    <p class="support-msg" id="w-msg" role="alert" hidden></p>
+  </form>
+
+  <section class="support-box" id="w-done" hidden tabindex="-1" aria-live="polite">
+    <h2 class="thanks-head" data-en="We have received your withdrawal" data-de="Ihr Widerruf ist eingegangen">We have received your withdrawal</h2>
+    <p class="support-note" id="w-done-text"></p>
+  </section>
+
+  <div class="page-body prose">
+    <!-- ───────────── DEUTSCH ───────────── -->
+    <div data-lang-block="de">
+      <p>Sie können den Widerruf auch auf anderem Weg erklären, zum Beispiel per E-Mail an <a href="mailto:info@ecodemia.org">info@ecodemia.org</a> oder mit dem <a href="/terms#formular">Muster-Formular</a>. Nur kündigen, ohne Rückzahlung? Das geht über den <a href="/customer-support">Kundenservice</a>. Wie wir Ihre Angaben verarbeiten, steht in der <a href="/privacy">Datenschutzerklärung</a>.</p>
+    </div>
+
+    <!-- ───────────── ENGLISH ───────────── -->
+    <div data-lang-block="en" hidden>
+      <p>You can also withdraw in another way, for example by email to <a href="mailto:info@ecodemia.org">info@ecodemia.org</a> or with the <a href="/terms#form">model form</a>. Just want to cancel, without a refund? See <a href="/customer-support">customer support</a>. How we process your details is explained in the <a href="/privacy">privacy policy</a>.</p>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/js/routes.js"></script>
+<script src="/js/ecodemia.js"></script>
+<script>
+(function () {
+  'use strict';
+  var isDE = window.Eco.isDE;
+  document.querySelectorAll('[data-lang-block]').forEach(function (el) { el.hidden = el.getAttribute('data-lang-block') !== (isDE ? 'de' : 'en'); });
+  document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute(isDE ? 'data-de' : 'data-en'); });
+
+  var T = isDE ? {
+    input: 'Bitte füllen Sie alle Felder aus und prüfen Sie die E-Mail-Adresse. Internetadressen sind in den Feldern nicht möglich.',
+    rate: 'Zu viele Versuche. Bitte schreiben Sie an info@ecodemia.org.',
+    error: 'Das hat nicht funktioniert. Ihr Widerruf wurde nicht übermittelt. Bitte senden Sie ihn per E-Mail an info@ecodemia.org.',
+    busy: 'Wird übermittelt …', label: 'Widerruf bestätigen',
+    done: function (at) { return 'Eingegangen am ' + at + '. Wir haben Ihnen eine Bestätigung per E-Mail geschickt und erstatten Ihre Zahlung innerhalb von 14 Tagen über dasselbe Zahlungsmittel.'; },
+    noack: function (at) { return 'Eingegangen am ' + at + '. Die Bestätigung per E-Mail konnte gerade nicht versendet werden; wir senden sie Ihnen nach. Bitte speichern Sie diese Seite.'; }
+  } : {
+    input: 'Please fill in all fields and check the email address. Web addresses are not possible in the fields.',
+    rate: 'Too many attempts. Please write to info@ecodemia.org.',
+    error: 'That did not work. Your withdrawal was not submitted. Please send it by email to info@ecodemia.org.',
+    busy: 'Submitting …', label: 'Confirm withdrawal',
+    done: function (at) { return 'Received on ' + at + '. We have sent you a confirmation by email and will refund your payment within 14 days using the same means of payment.'; },
+    noack: function (at) { return 'Received on ' + at + '. The confirmation email could not be sent just now; we will send it to you. Please save this page.'; }
+  };
+  var form = document.getElementById('withdraw-form'), btn = document.getElementById('w-submit'), msg = document.getElementById('w-msg');
+  function fail(text) { msg.textContent = text; msg.hidden = false; btn.disabled = false; btn.textContent = T.label; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.hidden = true;
+    if (!form.checkValidity()) { fail(T.input); var bad = form.querySelector(':invalid'); if (bad) bad.focus(); return; }
+    btn.disabled = true; btn.textContent = T.busy;
+    fetch('/api/withdraw', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: form.name.value, email: form.email.value, contract: form.contract.value, website: form.website.value, lang: isDE ? 'de' : 'en' })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; });
+    }).then(function (r) {
+      if (r.status !== 200 || !r.data.at) { fail(r.status === 400 ? T.input : r.status === 429 ? T.rate : T.error); return; }
+      form.hidden = true;
+      var box = document.getElementById('w-done');
+      document.getElementById('w-done-text').textContent = (r.data.ack ? T.done : T.noack)(r.data.at);
+      box.hidden = false; box.focus();
+    }).catch(function () { fail(T.error); });
+  });
+}());
+</script>
+</body>
+</html>

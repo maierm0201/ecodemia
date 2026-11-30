@@ -25,18 +25,40 @@ const STRIPE_API = 'https://api.stripe.com/v1';
 const PAGE = { en: '/support', de: '/de/unterstuetzen' };
 const THANKS = { en: '/support/thanks', de: '/de/unterstuetzen/danke' };
 
-// ─── Best-effort rate limit (per serverless instance; add a Vercel Firewall rule for a hard limit)
+const { siteOrigin, sameOrigin, limiter, readBody, reply } = require('./_shared.js');
+
 const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 10;
-const hits = new Map();
-function rateLimited(ip) {
-  const now = Date.now();
-  const list = (hits.get(ip) || []).filter(t => now - t < WINDOW_MS);
-  list.push(now);
-  hits.set(ip, list);
-  if (hits.size > 5000) hits.clear();
-  return list.length > MAX_PER_WINDOW;
-}
+const tooMany = limiter(10, WINDOW_MS);
+
+// ─── Legal texts shown on Stripe's page and printed on the invoice PDF
+const VAT = 'Umsatzsteuerfrei aufgrund der Kleinunternehmerregelung. / No VAT charged (Austrian small business scheme).';
+const SELLER = 'Michael Maier, Einzelunternehmer · Ecodemia · Stiftingtalstraße 71/7, 8010 Graz, Österreich · info@ecodemia.org · +43 678 7836598';
+const LEGAL = {
+  de: {
+    terms: o => 'Ich stimme den [Nutzungsbedingungen](' + o + '/de/nutzungsbedingungen) zu und habe die [Widerrufsbelehrung](' + o + '/de/nutzungsbedingungen#ruecktritt) zur Kenntnis genommen.',
+    monthly: a => a + ' € pro Monat, erstmals heute, danach jeden Monat bis zur Kündigung. Jederzeit zum Ende des Abrechnungsmonats kündbar. 14 Tage Rücktrittsrecht.',
+    once: a => 'Einmalige Zahlung von ' + a + ' €, keine Verlängerung. 14 Tage Rücktrittsrecht.',
+    footer: (o, monthly) => VAT + '\n' + SELLER + '\n\n' +
+      'Vertragsbestätigung: ' + (monthly
+        ? 'Monatliche Unterstützung von Ecodemia (Abonnement). Läuft bis zur Kündigung; jederzeit kündbar zum Ende des Abrechnungsmonats unter ' + o + '/de/kundenservice oder per E-Mail.'
+        : 'Einmalige Unterstützung von Ecodemia, keine Verlängerung.') +
+      ' Alle Artikel bleiben für alle frei lesbar. Beschwerden: info@ecodemia.org. Nutzungsbedingungen: ' + o + '/de/nutzungsbedingungen\n\n' +
+      'Widerrufsbelehrung: Sie können binnen 14 Tagen ab Vertragsabschluss ohne Angabe von Gründen zurücktreten. Dazu genügt eine eindeutige Erklärung an uns (Post, E-Mail, Telefon wie oben) oder online unter ' + o + '/de/vertrag-widerrufen; dort erhalten Sie sofort eine Eingangsbestätigung per E-Mail. Zur Fristwahrung reicht die rechtzeitige Absendung. Wir erstatten alle Zahlungen spätestens binnen 14 Tagen ab Eingang der Erklärung, ohne Abzug und über dasselbe Zahlungsmittel.\n\n' +
+      'Muster-Widerrufsformular: An Michael Maier, Ecodemia, Stiftingtalstraße 71/7, 8010 Graz, info@ecodemia.org: Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über die Erbringung der folgenden Dienstleistung: Unterstützung von Ecodemia. Bestellt am (*): / Name: / Anschrift: / Unterschrift (nur auf Papier): / Datum: (*) Unzutreffendes streichen.',
+  },
+  en: {
+    terms: o => 'I agree to the [Terms of use](' + o + '/terms) and have taken note of the [right of withdrawal](' + o + '/terms#withdrawal).',
+    monthly: a => '€' + a + ' per month, first charged today, then every month until you cancel. Cancel any time, effective at the end of the billing month. 14-day right of withdrawal.',
+    once: a => 'One-time payment of €' + a + ', no renewal. 14-day right of withdrawal.',
+    footer: (o, monthly) => VAT + '\n' + SELLER + '\n\n' +
+      'Contract confirmation: ' + (monthly
+        ? 'Monthly support for Ecodemia (subscription). Runs until cancelled; cancel any time, effective at the end of the billing month, at ' + o + '/customer-support or by email.'
+        : 'One-time support for Ecodemia, no renewal.') +
+      ' Every article stays free to read for everyone. Complaints: info@ecodemia.org. Terms: ' + o + '/terms\n\n' +
+      'Right of withdrawal: You may withdraw within 14 days of concluding the contract without giving a reason. An unequivocal statement to us is enough (post, email, phone as above), or online at ' + o + '/withdraw, where you receive a confirmation of receipt by email at once. Sending it in time meets the deadline. We refund all payments within 14 days of receiving the statement at the latest, without deduction and by the same means of payment.\n\n' +
+      'Model withdrawal form: To Michael Maier, Ecodemia, Stiftingtalstraße 71/7, 8010 Graz, info@ecodemia.org: I/We (*) hereby give notice that I/We (*) withdraw from my/our (*) contract for the provision of the following service: support for Ecodemia. Ordered on (*): / Name: / Address: / Signature (paper only): / Date: (*) Delete as appropriate.',
+  },
+};
 
 // ─── Stripe REST helpers (no SDK, no dependency)
 function form(params, prefix, out) {
@@ -89,16 +111,6 @@ async function monthlyPrices(product) {
   return map;
 }
 
-function readBody(req) {
-  if (req.body && typeof req.body === 'object') return req.body;
-  try { return JSON.parse(req.body || '{}'); } catch { return null; }
-}
-
-function reply(res, status, body) {
-  res.setHeader('Cache-Control', 'no-store');
-  res.status(status).json(body);
-}
-
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -106,13 +118,10 @@ module.exports = async (req, res) => {
   }
 
   // Same-origin only: the browser's Origin must match the host this function runs on
-  const host = req.headers['x-forwarded-host'] || req.headers.host || '';
-  const origin = req.headers.origin || '';
-  if (!host || origin !== 'https://' + host) return reply(res, 403, { error: 'origin' });
+  if (!sameOrigin(req)) return reply(res, 403, { error: 'origin' });
   if (!/^application\/json\b/i.test(req.headers['content-type'] || '')) return reply(res, 415, { error: 'type' });
 
-  const ip = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'unknown';
-  if (rateLimited(ip)) return reply(res, 429, { error: 'rate' });
+  if (tooMany(req)) return reply(res, 429, { error: 'rate' });
 
   const { STRIPE_SECRET_KEY, STRIPE_PRODUCT_MONTHLY, STRIPE_PRODUCT_ONCE } = process.env;
   if (!STRIPE_SECRET_KEY || !STRIPE_PRODUCT_MONTHLY || !STRIPE_PRODUCT_ONCE) {
@@ -123,23 +132,31 @@ module.exports = async (req, res) => {
   if (!body) return reply(res, 400, { error: 'input' });
   const mode = body.mode === 'monthly' ? 'monthly' : body.mode === 'once' ? 'once' : null;
   const lang = body.lang === 'de' ? 'de' : 'en';
-  const amount = Number(body.amount);
+  const amount = body.amount;
   if (!mode || !Number.isInteger(amount) || amount < MIN_EUR || amount > MAX_EUR) {
     return reply(res, 400, { error: 'input' });
   }
   const cents = amount * 100;
-  const page = 'https://' + host + PAGE[lang];
+  const origin = siteOrigin(req);
+  const monthly = mode === 'monthly';
+  const requireTerms = process.env.STRIPE_REQUIRE_TERMS === '1';
+  const footer = LEGAL[lang].footer(origin, monthly);
 
   const session = {
     locale: lang,
-    success_url: 'https://' + host + THANKS[lang] + '?type=' + mode,
-    cancel_url: page + '?status=cancelled',
+    success_url: origin + THANKS[lang] + '?type=' + mode,
+    cancel_url: origin + PAGE[lang] + '?status=cancelled',
     billing_address_collection: 'auto',
     // Optional name field, so invoices can be addressed to the supporter
     name_collection: { individual: { enabled: true, optional: true } },
     // Terms checkbox on Stripe's page. Only works once the terms URL is set in Stripe
     // (Settings → Public details), so it is switched on with STRIPE_REQUIRE_TERMS=1.
-    consent_collection: process.env.STRIPE_REQUIRE_TERMS === '1' ? { terms_of_service: 'required' } : undefined,
+    consent_collection: requireTerms ? { terms_of_service: 'required' } : undefined,
+    // Summary right at the pay button (§ 8(1) FAGG) and terms links in the buyer's language
+    custom_text: {
+      submit: { message: LEGAL[lang][mode](amount) },
+      terms_of_service_acceptance: requireTerms ? { message: LEGAL[lang].terms(origin) } : undefined,
+    },
     // Design of the "Full page 1" checkout configured in Stripe (Checkout → Checkouts).
     // The icon is a Stripe file ID, which differs between sandbox and live account.
     ui_mode: 'hosted_page',
@@ -157,7 +174,7 @@ module.exports = async (req, res) => {
   };
 
   try {
-    if (mode === 'monthly') {
+    if (monthly) {
       // Monthly support = the €1/month price × quantity (the amount in euros). One price
       // for everyone means supporters can raise or lower their amount themselves in the
       // Stripe customer portal ("change quantities"), which allows only one monthly price
@@ -169,14 +186,15 @@ module.exports = async (req, res) => {
           quantity: amount,
           price_data: { currency: 'eur', product: STRIPE_PRODUCT_MONTHLY, unit_amount: 100, recurring: { interval: 'month' } },
         }],
-        subscription_data: { metadata: { source: 'support-page', lang } },
+        subscription_data: { metadata: { source: 'support-page', lang }, invoice_settings: { footer } },
       });
     } else {
       Object.assign(session, {
         mode: 'payment',
+        submit_type: 'pay',
         line_items: [{ quantity: 1, price_data: { currency: 'eur', product: STRIPE_PRODUCT_ONCE, unit_amount: cents } }],
         customer_creation: 'always',
-        invoice_creation: { enabled: true, invoice_data: { metadata: { source: 'support-page', lang } } },
+        invoice_creation: { enabled: true, invoice_data: { footer, metadata: { source: 'support-page', lang } } },
       });
     }
     const s = await stripe('POST', '/checkout/sessions', session);

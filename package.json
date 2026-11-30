@@ -4,9 +4,5 @@
   "scripts": {
     "build": "node scripts/build.js && node scripts/build-site.js",
     "dev": "npx serve@14 . --listen 3000 --no-clipboard"
-  },
-  "dependencies": {
-    "@stackbit/cms-git": "^0.2.0",
-    "@stackbit/types": "^0.6.0"
   }
 }
