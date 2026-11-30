@@ -6,9 +6,9 @@ subtitle: "By 1 September 2026, member states were supposed to submit draft plan
 subtitle_de: "Am 1. September 2026 lief die Frist ab, bis zu der die Mitgliedstaaten Entwürfe für die Wiederherstellung geschädigter Ökosysteme einreichen sollten. Viele schafften das nicht. Was das Gesetz wirklich fordert und wie weit Deutschland und Österreich sind."
 date: 2026-11-21
 checked: 2026-11-25
-updated: 2026-11-25
-update_note: "Added a section on the draft plans in Germany and Austria (22 November). Corrected how Austrian Environment Minister Norbert Totschnig's statement is described: the source says he stresses that funding information is missing, not that he complains (25 November)."
-update_note_de: "Abschnitt zu den Planentwürfen in Deutschland und Österreich ergänzt (22. November). Korrigiert, wie die Aussage von Umweltminister Norbert Totschnig wiedergegeben wird: Laut Quelle betont er, dass Angaben zur Finanzierung fehlen; er bemängelt es nicht (25. November)."
+updated: 2026-11-30
+update_note: "Added a section on the draft plans in Germany and Austria (22 November). Corrected how Austrian Environment Minister Norbert Totschnig's statement is described: the source says he stresses that funding information is missing, not that he complains (25 November). Corrected the English translation of a quote by NABU president Jörg-Andreas Krüger, which was stronger than the German original (30 November)."
+update_note_de: "Abschnitt zu den Planentwürfen in Deutschland und Österreich ergänzt (22. November). Korrigiert, wie die Aussage von Umweltminister Norbert Totschnig wiedergegeben wird: Laut Quelle betont er, dass Angaben zur Finanzierung fehlen; er bemängelt es nicht (25. November). Englische Übersetzung eines Zitats von NABU-Präsident Jörg-Andreas Krüger korrigiert, die stärker war als das deutsche Original (30. November)."
 key_facts: |
   - Under the law, restoration measures must cover at least 20 % of EU land and sea by 2030
   - Draft national restoration plans had a deadline of 1 September 2026, which about 20 countries missed
@@ -118,7 +118,7 @@ From 25 April to 28 June 2026, the Federal Environment Ministry held a public on
 
 The draft was presented at the end of April by the Federal Environment Ministry and the Federal Agency for Nature Conservation.[^9] It was drawn up in existing working groups of the federal and state governments, because in nature conservation the federal government sets the framework and the states fill it in.[^8]
 
-The conservation group NABU welcomes the fact that a plan exists but finds it too vague. "It is good that the plan is finally here. But paper alone does not yet restore a single bog or bring back a single species," said NABU president Jörg-Andreas Krüger.[^9] NABU also criticises that for pollinators and urban ecosystems the draft lists only federal measures, because the states did not contribute their own programmes, and that key documents, such as Germany's definition of a free-flowing river, have not been made public.[^8]
+The conservation group NABU welcomes the fact that a plan exists but finds it too vague. "It is good that the plan is finally here. But paper alone does not yet restore bogs and does not bring back species," said NABU president Jörg-Andreas Krüger.[^9] NABU also criticises that for pollinators and urban ecosystems the draft lists only federal measures, because the states did not contribute their own programmes, and that key documents, such as Germany's definition of a free-flowing river, have not been made public.[^8]
 
 There is resistance from the other side as well. The German Farmers' Association objects to planned pre-emption rights for nature conservation, new categories of protected area and additional planning tools.[^9] The CDU/CSU group in the Bundestag wants the regulation repealed altogether, while Chancellery Minister Thorsten Frei (CDU) has repeatedly called it "right and important".[^9]
 

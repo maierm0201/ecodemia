@@ -31,7 +31,7 @@ body_de: |
 
   ## Das Versprechen von Marienborg
 
-  Dänemark, Deutschland, Estland, Finnland, Lettland, Litauen, Polen und Schweden einigten sich in der **Marienborg-Erklärung** vom 30. August 2022 darauf, die Offshore-Windkraft in der Ostsee bis 2030 auf **mindestens 19,6 Gigawatt** zu steigern. Damit würde sich die damals installierte Leistung von 2,8 Gigawatt versiebenfachen.[^1] Das Potenzial der Ostsee beziffert die Erklärung auf bis zu 93 Gigawatt.[^1]
+  Dänemark, Deutschland, Estland, Finnland, Lettland, Litauen, Polen und Schweden einigten sich in der **Marienborg-Erklärung** vom 30. August 2022 darauf, die Offshore-Windkraft in der Ostsee bis 2030 auf **mindestens 19,6 Gigawatt** zu steigern. Damit würde sich die damals installierte Leistung von knapp 2,8 Gigawatt versiebenfachen.[^1] Das Potenzial der Ostsee beziffert die Erklärung auf bis zu 93 Gigawatt.[^1]
 
   ## Wo der Ausbau steht
 
@@ -56,13 +56,13 @@ body_de: |
 
   ---
 
-  **Quellen:** [Dänisches Energieministerium: Marienborg-Erklärung (31. Aug. 2022)](https://www.en.kefm.dk/news/news-archive/2022/aug/countries-of-the-baltic-sea-strengthen-their-cooperation-on-energy-security-and-expansion-of-renewables-) · [BOWE2H-Roadmap: Kapazität 2023](https://www.ena.lt/uploads/TT-projektai/BOWE2H/240930%20Roadmap%20BOWE2H_FINAL.pdf) · [Polnisches Klimaministerium: Strom aus Ostsee-Windparks fließt (10. Juli 2026)](https://www.gov.pl/web/climate/electricity-is-now-flowing-from-polish-wind-farms-on-the-baltic-sea) · [Northland Power: Baltic Power](https://www.northlandpower.com/en/projects-and-updates/baltic-power-polish-offshore-wind.aspx) · [OE Digital: Litauen stoppt zweite Ausschreibung (8. Okt. 2025)](https://www.oedigital.com/news/530878-lithuania-scraps-second-offshore-wind-tender-as-only-one-bidder-applies) · [Bornholm Energy Island](https://balticenergyisland.com/) · [WindEurope](https://windeurope.org/?p=49781)
+  **Quellen:** [Dänisches Energieministerium: Fact Sheet zum Marienborg-Gipfel (30. Aug. 2022)](https://en.kefm.dk/Media/637975413900122337/BalticSeaSummit_EN_FactSheet_300822%20%289%29.pdf) · [BOWE2H-Roadmap: Kapazität 2023](https://www.ena.lt/uploads/TT-projektai/BOWE2H/240930%20Roadmap%20BOWE2H_FINAL.pdf) · [Polnisches Klimaministerium: Strom aus Ostsee-Windparks fließt (10. Juli 2026)](https://www.gov.pl/web/climate/electricity-is-now-flowing-from-polish-wind-farms-on-the-baltic-sea) · [Northland Power: Baltic Power](https://www.northlandpower.com/en/projects-and-updates/baltic-power-polish-offshore-wind.aspx) · [OE Digital: Litauen stoppt zweite Ausschreibung (8. Okt. 2025)](https://www.oedigital.com/news/530878-lithuania-scraps-second-offshore-wind-tender-as-only-one-bidder-applies) · [Bornholm Energy Island](https://balticenergyisland.com/) · [WindEurope](https://windeurope.org/?p=49781)
 ---
 The Baltic Sea offers wind planners good conditions: shallow water, steady wind, short distances to the coast and hardly any tides. That is why, in August 2022, only a few months after Russia invaded Ukraine, the countries bordering it set themselves an ambitious target.
 
 ## The Marienborg Pledge
 
-Denmark, Estonia, Finland, Germany, Latvia, Lithuania, Poland and Sweden agreed in the **Marienborg Declaration** of 30 August 2022 to increase offshore wind in the Baltic to **at least 19.6 gigawatts** by 2030. That would mean multiplying the 2.8 gigawatts installed at the time by seven.[^1] The declaration puts the Baltic's total potential at up to 93 gigawatts.[^1]
+Denmark, Estonia, Finland, Germany, Latvia, Lithuania, Poland and Sweden agreed in the **Marienborg Declaration** of 30 August 2022 to increase offshore wind in the Baltic to **at least 19.6 gigawatts** by 2030. That would mean multiplying the almost 2.8 gigawatts installed at the time by seven.[^1] The declaration puts the Baltic's total potential at up to 93 gigawatts.[^1]
 
 ## Where the Build-Out Stands
 
@@ -87,4 +87,4 @@ Should the build-out succeed, the Baltic will go from a sideshow to one of Europ
 
 ---
 
-**Sources:** [Danish energy ministry: Marienborg Declaration (31 Aug 2022)](https://www.en.kefm.dk/news/news-archive/2022/aug/countries-of-the-baltic-sea-strengthen-their-cooperation-on-energy-security-and-expansion-of-renewables-) · [BOWE2H roadmap: 2023 capacity](https://www.ena.lt/uploads/TT-projektai/BOWE2H/240930%20Roadmap%20BOWE2H_FINAL.pdf) · [Polish climate ministry: electricity is now flowing from Baltic wind farms (10 July 2026)](https://www.gov.pl/web/climate/electricity-is-now-flowing-from-polish-wind-farms-on-the-baltic-sea) · [Northland Power: Baltic Power](https://www.northlandpower.com/en/projects-and-updates/baltic-power-polish-offshore-wind.aspx) · [OE Digital: Lithuania scraps second tender (8 Oct 2025)](https://www.oedigital.com/news/530878-lithuania-scraps-second-offshore-wind-tender-as-only-one-bidder-applies) · [Bornholm Energy Island](https://balticenergyisland.com/) · [WindEurope](https://windeurope.org/?p=49781)
+**Sources:** [Danish energy ministry: fact sheet on the Marienborg summit (30 Aug 2022)](https://en.kefm.dk/Media/637975413900122337/BalticSeaSummit_EN_FactSheet_300822%20%289%29.pdf) · [BOWE2H roadmap: 2023 capacity](https://www.ena.lt/uploads/TT-projektai/BOWE2H/240930%20Roadmap%20BOWE2H_FINAL.pdf) · [Polish climate ministry: electricity is now flowing from Baltic wind farms (10 July 2026)](https://www.gov.pl/web/climate/electricity-is-now-flowing-from-polish-wind-farms-on-the-baltic-sea) · [Northland Power: Baltic Power](https://www.northlandpower.com/en/projects-and-updates/baltic-power-polish-offshore-wind.aspx) · [OE Digital: Lithuania scraps second tender (8 Oct 2025)](https://www.oedigital.com/news/530878-lithuania-scraps-second-offshore-wind-tender-as-only-one-bidder-applies) · [Bornholm Energy Island](https://balticenergyisland.com/) · [WindEurope](https://windeurope.org/?p=49781)
