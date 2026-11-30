@@ -1,20 +1,26 @@
 /**
  * Live Updates aggregator — Vercel serverless function.
  *
- * Pulls recent items from reputable environmental news RSS feeds, tags each
+ * Pulls recent items from openly licensed environmental news feeds, tags each
  * item with one of the site's categories via keyword matching, and returns
  * them as JSON. The response is cached at Vercel's edge for 1 hour
  * (stale-while-revalidate for a day), so feeds are re-scanned automatically
  * throughout the day without any cron job.
  */
 
+// Only sources whose licence allows reuse on a site with income (checked 30 Nov 2026):
+// The Conversation CC BY-ND, European Commission CC BY 4.0, EEA reuse with credit,
+// Global Voices CC BY; CleanTechnica allows short quotes with a link. We show the
+// unchanged headline, the source and a link. `max` keeps one source from filling the page.
 const FEEDS = [
-  { source: 'The Guardian',  url: 'https://www.theguardian.com/environment/rss' },
-  { source: 'BBC News',      url: 'https://feeds.bbci.co.uk/news/science_and_environment/rss.xml' },
-  { source: 'Mongabay',      url: 'https://news.mongabay.com/feed/' },
-  { source: 'Grist',         url: 'https://grist.org/feed/' },
-  { source: 'CleanTechnica', url: 'https://cleantechnica.com/feed/' },
+  { source: 'The Conversation',    max: 18, url: 'https://theconversation.com/europe/topics/climate-change-27/articles.atom' },
+  { source: 'The Conversation',    max: 18, url: 'https://theconversation.com/global/environment/articles.atom' },
+  { source: 'European Commission', max: 8,  url: 'https://climate.ec.europa.eu/node/2/rss_en' },
+  { source: 'European Environment Agency', max: 8, url: 'https://www.eea.europa.eu/en/newsroom/rss-feeds/eeas-press-releases-rss/rss.xml' },
+  { source: 'Global Voices',       max: 8,  url: 'https://globalvoices.org/-/topics/environment/feed/' },
+  { source: 'CleanTechnica',       max: 10, url: 'https://cleantechnica.com/feed/', onlyTagged: true },
 ];
+const MAX_AGE_DAYS = 45;
 
 // First matching category wins; unmatched items stay uncategorised (shown under "All").
 // Matched with word boundaries so e.g. "gas" never matches "gastropods".
@@ -46,6 +52,14 @@ function tag(xml, name) {
   return m ? m[1] : '';
 }
 
+// Atom: <link rel="alternate" href="…"/>
+function atomLink(xml) {
+  const links = xml.match(/<link\b[^>]*>/gi) || [];
+  const l = links.find(x => /rel=["']alternate["']/i.test(x)) || links.find(x => !/\brel=/i.test(x));
+  const m = l && l.match(/\bhref=["']([^"']+)["']/i);
+  return m ? m[1] : '';
+}
+
 function categorize(text) {
   const t = text.toLowerCase();
   for (const [cat, pattern] of Object.entries(CATEGORY_PATTERNS)) {
@@ -64,12 +78,12 @@ async function fetchFeed(feed) {
     });
     if (!res.ok) return [];
     const xml = await res.text();
-    const items = xml.match(/<item[\s>][\s\S]*?<\/item>/gi) || [];
-    return items.slice(0, 20).map(item => {
+    const items = xml.match(/<(item|entry)[\s>][\s\S]*?<\/\1>/gi) || []; // RSS and Atom
+    return items.slice(0, 30).map(item => {
       const title   = stripHtml(tag(item, 'title'));
-      const link    = decodeEntities(tag(item, 'link')) || decodeEntities(tag(item, 'guid'));
-      const desc    = stripHtml(tag(item, 'description')).slice(0, 240);
-      const pubDate = tag(item, 'pubDate') || tag(item, 'dc:date');
+      const link    = decodeEntities(tag(item, 'link')) || decodeEntities(atomLink(item)) || decodeEntities(tag(item, 'guid'));
+      const desc    = stripHtml(tag(item, 'description') || tag(item, 'summary')).slice(0, 240);
+      const pubDate = tag(item, 'pubDate') || tag(item, 'dc:date') || tag(item, 'published') || tag(item, 'updated');
       const date    = new Date(pubDate);
       return {
         title,
@@ -78,7 +92,7 @@ async function fetchFeed(feed) {
         date: isNaN(date) ? null : date.toISOString(),
         category: categorize(title + ' ' + desc),
       };
-    }).filter(i => i.title && /^https?:\/\//i.test(i.link));
+    }).filter(i => i.title && /^https?:\/\//i.test(i.link) && (!feed.onlyTagged || i.category)); // onlyTagged: skip product news
   } catch {
     return []; // one dead feed must not break the endpoint
   } finally {
@@ -88,9 +102,14 @@ async function fetchFeed(feed) {
 
 module.exports = async (req, res) => {
   const results = await Promise.allSettled(FEEDS.map(fetchFeed));
+  const seen = new Set(), perSource = {};
   const items = results
     .flatMap(r => (r.status === 'fulfilled' ? r.value : []))
-    .sort((a, b) => new Date(b.date || 0) - new Date(a.date || 0))
+    .filter(i => i.date && new Date(i.date) <= Date.now() + 3600e3 && Date.now() - new Date(i.date) < MAX_AGE_DAYS * 86400e3)
+    .sort((a, b) => new Date(b.date) - new Date(a.date))
+    // one entry per article, and at most `max` per source
+    .filter(i => !seen.has(i.link) && seen.add(i.link))
+    .filter(i => (perSource[i.source] = (perSource[i.source] || 0) + 1) <= FEEDS.find(f => f.source === i.source).max)
     .slice(0, 60);
 
   res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
