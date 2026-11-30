@@ -31,32 +31,32 @@ const WINDOW_MS = 10 * 60 * 1000;
 const tooMany = limiter(10, WINDOW_MS);
 
 // ─── Legal texts shown on Stripe's page and printed on the invoice PDF
-const VAT = 'Umsatzsteuerfrei aufgrund der Kleinunternehmerregelung. / No VAT charged (Austrian small business scheme).';
 const SELLER = 'Michael Maier, Einzelunternehmer · Ecodemia · Stiftingtalstraße 71/7, 8010 Graz, Österreich · info@ecodemia.org · +43 678 7836598';
+// The footer is kept short so that the invoice fits on one page
 const LEGAL = {
   de: {
     terms: o => 'Ich stimme den [Nutzungsbedingungen](' + o + '/de/nutzungsbedingungen) zu und habe die [Widerrufsbelehrung](' + o + '/de/nutzungsbedingungen#ruecktritt) zur Kenntnis genommen.',
     monthly: a => a + ' € pro Monat, erstmals heute, danach jeden Monat bis zur Kündigung. Jederzeit zum Ende des Abrechnungsmonats kündbar. 14 Tage Rücktrittsrecht.',
     once: a => 'Einmalige Zahlung von ' + a + ' €, keine Verlängerung. 14 Tage Rücktrittsrecht.',
-    footer: (o, monthly) => VAT + '\n' + SELLER + '\n\n' +
-      'Vertragsbestätigung: ' + (monthly
-        ? 'Monatliche Unterstützung von Ecodemia (Abonnement). Läuft bis zur Kündigung; jederzeit kündbar zum Ende des Abrechnungsmonats unter ' + o + '/de/kundenservice oder per E-Mail.'
-        : 'Einmalige Unterstützung von Ecodemia, keine Verlängerung.') +
-      ' Alle Artikel bleiben für alle frei lesbar. Beschwerden: info@ecodemia.org. Nutzungsbedingungen: ' + o + '/de/nutzungsbedingungen\n\n' +
-      'Widerrufsbelehrung: Sie können binnen 14 Tagen ab Vertragsabschluss ohne Angabe von Gründen zurücktreten. Dazu genügt eine eindeutige Erklärung an uns (Post, E-Mail, Telefon wie oben) oder online unter ' + o + '/de/vertrag-widerrufen; dort erhalten Sie sofort eine Eingangsbestätigung per E-Mail. Zur Fristwahrung reicht die rechtzeitige Absendung. Wir erstatten alle Zahlungen spätestens binnen 14 Tagen ab Eingang der Erklärung, ohne Abzug und über dasselbe Zahlungsmittel.\n\n' +
-      'Muster-Widerrufsformular: An Michael Maier, Ecodemia, Stiftingtalstraße 71/7, 8010 Graz, info@ecodemia.org: Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über die Erbringung der folgenden Dienstleistung: Unterstützung von Ecodemia. Bestellt am (*): / Name: / Anschrift: / Unterschrift (nur auf Papier): / Datum: (*) Unzutreffendes streichen.',
+    footer: (o, monthly) => 'Umsatzsteuerfrei aufgrund der Kleinunternehmerregelung. ' + SELLER + '\n' +
+      (monthly
+        ? 'Vertrag: monatliche Unterstützung von Ecodemia (Abonnement), läuft bis zur Kündigung, jederzeit zum Ende des Abrechnungsmonats kündbar: ' + o + '/de/kundenservice'
+        : 'Vertrag: einmalige Unterstützung von Ecodemia, keine Verlängerung.') +
+      ' Nutzungsbedingungen: ' + o + '/de/nutzungsbedingungen\n' +
+      'Widerrufsrecht: Sie können binnen 14 Tagen ab Vertragsabschluss ohne Angabe von Gründen zurücktreten, mit eindeutiger Erklärung an uns (Post, E-Mail, Telefon wie oben) oder online mit sofortiger Eingangsbestätigung: ' + o + '/de/vertrag-widerrufen. Rechtzeitiges Absenden genügt. Wir erstatten alle Zahlungen binnen 14 Tagen ab Eingang, ohne Abzug, über dasselbe Zahlungsmittel.\n' +
+      'Muster-Widerrufsformular: An (Anschrift wie oben): Hiermit widerrufe(n) ich/wir (*) den Vertrag über die Dienstleistung „Unterstützung von Ecodemia“. Bestellt am: / Name: / Anschrift: / Unterschrift (nur auf Papier): / Datum: (*) Unzutreffendes streichen.',
   },
   en: {
     terms: o => 'I agree to the [Terms of use](' + o + '/terms) and have taken note of the [right of withdrawal](' + o + '/terms#withdrawal).',
     monthly: a => '€' + a + ' per month, first charged today, then every month until you cancel. Cancel any time, effective at the end of the billing month. 14-day right of withdrawal.',
     once: a => 'One-time payment of €' + a + ', no renewal. 14-day right of withdrawal.',
-    footer: (o, monthly) => VAT + '\n' + SELLER + '\n\n' +
-      'Contract confirmation: ' + (monthly
-        ? 'Monthly support for Ecodemia (subscription). Runs until cancelled; cancel any time, effective at the end of the billing month, at ' + o + '/customer-support or by email.'
-        : 'One-time support for Ecodemia, no renewal.') +
-      ' Every article stays free to read for everyone. Complaints: info@ecodemia.org. Terms: ' + o + '/terms\n\n' +
-      'Right of withdrawal: You may withdraw within 14 days of concluding the contract without giving a reason. An unequivocal statement to us is enough (post, email, phone as above), or online at ' + o + '/withdraw, where you receive a confirmation of receipt by email at once. Sending it in time meets the deadline. We refund all payments within 14 days of receiving the statement at the latest, without deduction and by the same means of payment.\n\n' +
-      'Model withdrawal form: To Michael Maier, Ecodemia, Stiftingtalstraße 71/7, 8010 Graz, info@ecodemia.org: I/We (*) hereby give notice that I/We (*) withdraw from my/our (*) contract for the provision of the following service: support for Ecodemia. Ordered on (*): / Name: / Address: / Signature (paper only): / Date: (*) Delete as appropriate.',
+    footer: (o, monthly) => 'No VAT charged (Austrian small business scheme, Kleinunternehmerregelung). ' + SELLER + '\n' +
+      (monthly
+        ? 'Contract: monthly support for Ecodemia (subscription), runs until cancelled, cancel any time, effective at the end of the billing month: ' + o + '/customer-support'
+        : 'Contract: one-time support for Ecodemia, no renewal.') +
+      ' Terms: ' + o + '/terms\n' +
+      'Right of withdrawal: you may withdraw within 14 days of concluding the contract without giving a reason, by an unequivocal statement to us (post, email, phone as above) or online with an immediate confirmation of receipt: ' + o + '/withdraw. Sending it in time is enough. We refund all payments within 14 days of receipt, without deduction, by the same means of payment.\n' +
+      'Model withdrawal form: To (address as above): I/We (*) hereby withdraw from my/our (*) contract for the service "support for Ecodemia". Ordered on: / Name: / Address: / Signature (paper only): / Date: (*) Delete as appropriate.',
   },
 };
 
