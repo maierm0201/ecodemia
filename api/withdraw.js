@@ -98,12 +98,12 @@ module.exports = async (req, res) => {
   const note = blocked === true
     ? 'ACTION NEEDED: the address is blocked at Brevo, so NO acknowledgement was sent. Please send it by hand now.'
     : blocked === null
-      ? 'Acknowledgement is sent automatically, but the Brevo block list could not be checked: please make sure it was delivered.'
-      : 'Acknowledgement is sent automatically.';
+      ? 'The customer automatically receives a confirmation by email, but the Brevo block list could not be checked: please make sure it was delivered.'
+      : 'The customer automatically receives a confirmation by email.';
 
   try {
     await send({ to: [{ email: INBOX }], replyTo: { email, name }, subject: 'Widerruf / withdrawal: ' + contract,
-      textContent: statement + '\n\nRefund within 14 days (Stripe) and cancel the subscription. ' + note });
+      textContent: statement + '\n\n---\nNote for Ecodemia (the customer does not see this): refund within 14 days in Stripe and cancel the subscription. ' + note });
   } catch (err) {
     console.error('withdrawal not delivered:', err.message);
     return reply(res, 502, { error: 'mail' });
