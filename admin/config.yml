@@ -96,6 +96,12 @@ collections:
         required: false
         hint: "Optional. 2–4 short facts shown in a box at the top of the article. One per line, each starting with '- '."
 
+      - label: "Guest author"
+        name: "guest_author"
+        widget: "string"
+        required: false
+        hint: "Only for guest articles: the name shown at the top. Leave empty for Ecodemia."
+
       - label: "Last checked"
         name: "checked"
         widget: "datetime"

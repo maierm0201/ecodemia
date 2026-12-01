@@ -88,6 +88,13 @@ const PAGES = {
     desc: { en: 'Ecodemia is an independent environmental news site in English and German. How we source every article, label forecasts, use AI tools and correct errors.',
             de: 'Ecodemia: unabhängige Umweltnachrichten auf Deutsch und Englisch. Wie wir jede Quelle belegen, Prognosen kennzeichnen, KI nutzen und Fehler korrigieren.' },
   },
+  vision: {
+    tpl: 'vision_page/code.html',
+    title: { en: 'Our Vision: What Ecodemia Wants to Become', de: 'Unsere Vision: Was aus Ecodemia werden soll' },
+    ogTitle: { en: 'What Ecodemia can become', de: 'Was aus Ecodemia werden kann' },
+    desc: { en: 'Where Ecodemia stands today and what comes next: a small paid team, independent environmental reporting and later nature restoration. Plans, not promises.',
+            de: 'Wo Ecodemia heute steht und was folgen soll: ein kleines bezahltes Team, unabhängiger Umweltjournalismus, später Renaturierung. Pläne, kein Versprechen.' },
+  },
   imprint: {
     tpl: 'imprint_page/code.html',
     title: { en: 'Imprint and Media Disclosure | Ecodemia', de: 'Impressum und Offenlegung | Ecodemia' },
@@ -246,6 +253,8 @@ function orgNodes() {
       address: { '@type': 'PostalAddress', addressLocality: 'Graz', addressCountry: 'AT' },
       publishingPrinciples: abs(R.url('about', 'en')) + '#standards',
       correctionsPolicy: abs(R.url('about', 'en')) + '#corrections',
+      ownershipFundingInfo: abs(R.url('about', 'en')) + '#ownership',
+      founder: { '@type': 'Person', name: 'Michael Maier' },
     },
     { '@type': 'WebSite', '@id': WEBSITE_ID, url: SITE + '/', name: 'Ecodemia', inLanguage: ['en', 'de'], publisher: { '@id': ORG_ID } },
   ];
@@ -394,7 +403,8 @@ for (const a of articles) {
         datePublished: published, dateModified: iso(a.updated) || published,
         inLanguage: lang, articleSection: section, wordCount: pre.words,
         isAccessibleForFree: true,
-        author: { '@type': 'Organization', '@id': ORG_ID, name: 'Ecodemia', url: abs(R.url('about', lang)) },
+        author: fm.data.guest_author ? { '@type': 'Person', name: fm.data.guest_author }
+          : { '@type': 'Organization', '@id': ORG_ID, name: 'Ecodemia', url: abs(R.url('about', lang)) },
         publisher: { '@id': ORG_ID },
         isPartOf: { '@id': WEBSITE_ID },
       }, breadcrumb([homeCrumb(lang), ...(section ? [{ name: section, url: R.url(a.category, lang) }] : []), { name: headline, url: where }])),

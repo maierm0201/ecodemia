@@ -44,6 +44,16 @@
           <aside id="art-facts" class="facts" hidden></aside>
           <div id="art-body" class="prose"></div>
           <section id="sources" class="sources" hidden></section>
+          <aside class="cta-box cta-article" aria-labelledby="cta-h">
+            <div class="cta-text">
+              <h2 id="cta-h" data-en="This article is free to read." data-de="Dieser Artikel ist frei lesbar.">This article is free to read.</h2>
+              <p data-en="If you value it, you can support Ecodemia from the start." data-de="Wenn er Ihnen etwas wert ist, können Sie Ecodemia von Anfang an unterstützen.">If you value it, you can support Ecodemia from the start.</p>
+            </div>
+            <p class="cta-links">
+              <a class="nav-support" href="/support" data-en="Support Ecodemia" data-de="Ecodemia unterstützen">Support Ecodemia</a>
+              <a class="cta-more" href="/vision" data-en="Our vision" data-de="Unsere Vision">Our vision</a>
+            </p>
+          </aside>
         </div>
       </div>
     </article>
@@ -142,7 +152,7 @@
     if (d.checked) meta.push('<span>' + esc(E.t('checked')) + ' ' + esc(E.fmtDate(d.checked)) + '</span>');
     meta.push('<span>' + mins + ' ' + esc(E.t('minRead')) + '</span>');
     if (sources.length) meta.push('<a class="src" href="#sources">' + esc(E.sourceCount(sources.length)) + '</a>');
-    meta.push('<span>Ecodemia</span>');
+    meta.push('<span>' + (d.guest_author ? esc(E.t('guest')) + ' ' + esc(d.guest_author) : 'Ecodemia') + '</span>');
     document.getElementById('art-meta').innerHTML = meta.join('');
 
     // Update / correction note

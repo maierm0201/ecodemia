@@ -36,16 +36,16 @@
       live: 'Live', about: 'About', home: 'Home', menu: 'Menu', close: 'Close',
       tagline: 'Independent, bilingual reporting on climate, nature and the energy transition. Every article lists its sources.',
       sections: 'Sections', aboutHead: 'About', aboutUs: 'About Ecodemia', standards: 'Editorial standards',
-      corrections: 'Corrections', privacy: 'Privacy', terms: 'Terms of use', imprint: 'Imprint', support: 'Support us', supportShort: 'Support Us', service: 'Customer support', withdraw: 'Withdraw from contract',
-      minRead: 'min read', sources: 'sources', source: 'source', checked: 'Checked', updated: 'Updated', published: 'Published',
+      corrections: 'Corrections', vision: 'Vision', ownership: 'Ownership and funding', privacy: 'Privacy', terms: 'Terms of use', imprint: 'Imprint', support: 'Support us', supportShort: 'Support Us', service: 'Customer support', withdraw: 'Withdraw from contract',
+      minRead: 'min read', sources: 'sources', source: 'source', checked: 'Checked', updated: 'Updated', published: 'Published', guest: 'Guest author:',
     },
     de: {
       climate: 'Klima', wildlife: 'Tierwelt', energy: 'Energie', living: 'Leben', tech: 'Technologie', policy: 'Politik',
       live: 'Aktuell', about: 'Über uns', home: 'Startseite', menu: 'Menü', close: 'Schließen',
       tagline: 'Unabhängige, zweisprachige Berichterstattung über Klima, Natur und Energiewende. Jeder Artikel nennt seine Quellen.',
       sections: 'Rubriken', aboutHead: 'Über uns', aboutUs: 'Über Ecodemia', standards: 'Redaktionelle Standards',
-      corrections: 'Korrekturen', privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', imprint: 'Impressum', support: 'Unterstützen', supportShort: 'Unterstützen', service: 'Kundenservice', withdraw: 'Vertrag widerrufen',
-      minRead: 'Min. Lesezeit', sources: 'Quellen', source: 'Quelle', checked: 'Geprüft', updated: 'Aktualisiert', published: 'Veröffentlicht',
+      corrections: 'Korrekturen', vision: 'Vision', ownership: 'Eigentum und Finanzierung', privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', imprint: 'Impressum', support: 'Unterstützen', supportShort: 'Unterstützen', service: 'Kundenservice', withdraw: 'Vertrag widerrufen',
+      minRead: 'Min. Lesezeit', sources: 'Quellen', source: 'Quelle', checked: 'Geprüft', updated: 'Aktualisiert', published: 'Veröffentlicht', guest: 'Gastbeitrag:',
     },
   };
   function t(key) { return (T[lang] && T[lang][key]) || T.en[key] || key; }
@@ -203,15 +203,17 @@
     host.outerHTML =
       '<footer class="site-footer"><div class="wrap">' +
         '<div><a class="logo" href="' + href('home') + '">eco<b>demia</b></a><p>' + esc(t('tagline')) + '</p></div>' +
-        '<div><span class="label">' + esc(t('sections')) + '</span><ul class="cols2">' +
+        '<div><span class="label">' + esc(t('sections')) + '</span><ul>' +
           SECTIONS.map(s => li(href(s), t(s))).join('') + li(href('live'), t('live')) +
         '</ul></div>' +
         '<div><span class="label">' + esc(t('aboutHead')) + '</span><ul>' +
-          li(href('about'), t('aboutUs')) + li(href('about') + '#standards', t('standards')) + li(href('about') + '#corrections', t('corrections')) +
-          li(href('support'), t('support')) + li(href('service'), t('service')) + li(href('withdraw'), t('withdraw')) + li(href('imprint'), t('imprint')) + li(href('privacy'), t('privacy')) +
-          li(href('terms'), t('terms')) +
+          li(href('about'), t('aboutUs')) + li(href('vision'), t('vision')) + li(href('about') + '#ownership', t('ownership')) +
+          li(href('about') + '#standards', t('standards')) + li(href('about') + '#corrections', t('corrections')) +
+          li(href('support'), t('support')) + li(href('service'), t('service')) + li(href('withdraw'), t('withdraw')) +
         '</ul></div>' +
-      '</div><div class="footer-base"><div class="wrap"><span>© 2026 Ecodemia</span>' + langToggle() + '</div></div></footer>';
+      '</div><div class="footer-base"><div class="wrap"><span>© 2026 Ecodemia</span><ul class="footer-legal">' +
+        li(href('imprint'), t('imprint')) + li(href('privacy'), t('privacy')) + li(href('terms'), t('terms')) +
+      '</ul>' + langToggle() + '</div></div></footer>';
   }
 
 

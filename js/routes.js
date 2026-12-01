@@ -17,6 +17,7 @@
     policy:   { en: '/policy',   de: '/de/politik' },
     live:     { en: '/live',     de: '/de/aktuell' },
     about:    { en: '/about',    de: '/de/ueber-uns' },
+    vision:   { en: '/vision',   de: '/de/vision' },
     imprint:  { en: '/imprint',  de: '/de/impressum' },
     privacy:  { en: '/privacy',  de: '/de/datenschutz' },
     support:  { en: '/support',  de: '/de/unterstuetzen' },

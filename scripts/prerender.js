@@ -19,9 +19,9 @@ const ROOT = path.join(__dirname, '..');
 
 const T = {
   en: { climate: 'Climate', wildlife: 'Wildlife', energy: 'Energy', living: 'Living', tech: 'Tech', policy: 'Policy',
-        minRead: 'min read', sources: 'sources', source: 'source', checked: 'Checked', updated: 'Updated', published: 'Published' },
+        minRead: 'min read', sources: 'sources', source: 'source', checked: 'Checked', updated: 'Updated', published: 'Published', guest: 'Guest author:' },
   de: { climate: 'Klima', wildlife: 'Tierwelt', energy: 'Energie', living: 'Leben', tech: 'Technologie', policy: 'Politik',
-        minRead: 'Min. Lesezeit', sources: 'Quellen', source: 'Quelle', checked: 'Geprüft', updated: 'Aktualisiert', published: 'Veröffentlicht' },
+        minRead: 'Min. Lesezeit', sources: 'Quellen', source: 'Quelle', checked: 'Geprüft', updated: 'Aktualisiert', published: 'Veröffentlicht', guest: 'Gastbeitrag:' },
 };
 
 function esc(s) {
@@ -132,7 +132,7 @@ function article(html, d, body, lang, slug, all) {
   if (d.checked) meta.push('<span>' + esc(E.t('checked')) + ' ' + esc(E.fmtDate(d.checked)) + '</span>');
   meta.push('<span>' + Math.max(1, Math.round(words / 200)) + ' ' + esc(E.t('minRead')) + '</span>');
   if (sources.length) meta.push('<a class="src" href="#sources">' + esc(E.sourceCount(sources.length)) + '</a>');
-  meta.push('<span>Ecodemia</span>');
+  meta.push('<span>' + (d.guest_author ? esc(E.t('guest')) + ' ' + esc(d.guest_author) : 'Ecodemia') + '</span>');
   set(/<div id="art-meta" class="meta"><\/div>/, () => '<div id="art-meta" class="meta">' + meta.join('') + '</div>');
 
   const note = (isDE && d.update_note_de) ? d.update_note_de : (d.update_note || '');
