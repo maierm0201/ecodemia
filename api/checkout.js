@@ -3,7 +3,8 @@
 // with fetch() and then sends the browser to Stripe's hosted checkout page, so
 // no card data and no Stripe script ever touch ecodemia.org.
 //
-// Request:  POST application/json { mode: "monthly" | "once", amount: 3–400 (whole euros), lang: "en" | "de" }
+// Request:  POST application/json { mode: "monthly" | "once", amount: 3–400 (whole euros), lang: "en" | "de",
+//             newsletter?: true, voice?: true (monthly only; both handled by stripe-webhook.js) }
 // Response: 200 { url } or 4xx/5xx { error } (generic messages only)
 //
 // Environment variables (set in Vercel, never in the repository):
@@ -170,7 +171,11 @@ module.exports = async (req, res) => {
       icon: /^file_\w+$/.test(process.env.STRIPE_BRAND_ICON_FILE || '')
         ? { type: 'file', file: process.env.STRIPE_BRAND_ICON_FILE } : undefined,
     },
-    metadata: { source: 'support-page', lang },
+    metadata: {
+      source: 'support-page', lang,
+      newsletter: body.newsletter === true ? '1' : undefined,
+      voice: monthly && body.voice === true ? '1' : undefined,
+    },
   };
 
   try {

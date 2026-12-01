@@ -507,3 +507,32 @@ a:hover .photo img { transform: scale(1.03); }
 .cta-narrow { max-width: 680px; margin-inline: auto; }
 .cta-narrow, .cta-article { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 800px) { .cta-box { grid-template-columns: minmax(0, 1fr); padding: 20px; } }
+
+/* ── Newsletter: footer form and boxes on the support page ──── */
+.nl { margin-top: 28px; max-width: 360px; }
+.site-footer .nl .nl-text { margin-top: 8px; font-size: 15px; }
+.nl-row { display: flex; gap: 8px; margin-top: 12px; }
+.nl-row input { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid #5d8f78; border-radius: 4px; background: #ffffff; color: var(--ink); font: 400 15px/1.3 var(--f-head); }
+.nl-row button { padding: 10px 14px; border-radius: 4px; background: var(--mint); color: var(--forest-deep); font: 600 14px/1.2 var(--f-head); }
+.nl-row button:hover { background: #ffffff; }
+.nl-row button:disabled { opacity: .7; }
+.nl-row input:focus-visible, .nl-row button:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.site-footer .nl .nl-note { margin-top: 8px; font: 400 13px/1.4 var(--f-head); }
+.nl-note a { text-decoration: underline; }
+.site-footer .nl .nl-msg { margin-top: 10px; font: 600 15px/1.4 var(--f-head); color: #ffffff; }
+.support-optin { display: grid; gap: 12px; }
+.support-optin legend { margin-bottom: 12px; }
+.optin { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; font: 400 17px/1.4 var(--f-body); cursor: pointer; }
+.optin input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--forest); }
+.optin input:focus-visible { outline: 2px solid var(--forest); outline-offset: 2px; }
+.optin-note { font: 400 15px/1.45 var(--f-body); color: var(--sub); margin-top: 4px; }
+.support-voice { display: grid; gap: 12px; }
+.voice-q { padding: 0; margin-bottom: 12px; font: 600 17px/1.4 var(--f-head); color: var(--ink); }
+.voice-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.voice-choice label {
+  display: grid; place-items: center; padding: 14px 10px; border: 1px solid var(--rule); border-radius: 4px;
+  font: 600 16px/1.2 var(--f-head); cursor: pointer;
+}
+.voice-choice label:hover { border-color: var(--forest); }
+.voice-choice input:checked + label { border-color: var(--forest); background: var(--forest-soft); color: var(--forest-deep); box-shadow: inset 0 0 0 1px var(--forest); }
+.optin-note a { color: var(--forest); text-decoration: underline; }

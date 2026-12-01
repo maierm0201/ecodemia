@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Subscription confirmed | Ecodemia</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/brand/favicon/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/brand/favicon/favicon-16x16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/assets/brand/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Ecodemia (English)" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Ecodemia (Deutsch)" href="/feed-de.xml">
+<meta name="theme-color" content="#0b3d2b">
+<meta name="description" content="What Ecodemia is, our editorial standards and our corrections policy.">
+<link rel="stylesheet" href="/css/ecodemia.css">
+</head>
+<body data-page="subscribed">
+<div id="site-header"></div>
+
+<main class="wrap">
+  <header class="page-head">
+    <span class="label" data-en="Newsletter" data-de="Newsletter">Newsletter</span>
+    <h1 data-en="Thank you for subscribing" data-de="Danke für Ihre Anmeldung">Thank you for subscribing</h1>
+    <p class="stand support-lede" data-en="Your subscription is confirmed. You can unsubscribe at any time using the link at the end of every email." data-de="Ihre Anmeldung ist bestätigt. Sie können sich jederzeit über den Link am Ende jeder E-Mail abmelden.">Your subscription is confirmed. You can unsubscribe at any time using the link at the end of every email.</p>
+  </header>
+  <div class="page-body"><p class="thanks-actions"><a class="nav-support" href="/" data-en="Read the latest news" data-de="Zu den neuesten Nachrichten">Read the latest news</a></p></div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/js/routes.js"></script>
+<script src="/js/ecodemia.js"></script>
+<script>
+(function () {
+  var isDE = window.Eco.isDE;
+  document.querySelectorAll('[data-lang-block]').forEach(function (el) { el.hidden = el.getAttribute('data-lang-block') !== (isDE ? 'de' : 'en'); });
+  document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute(isDE ? 'data-de' : 'data-en'); });
+}());
+</script>
+</body>
+</html>

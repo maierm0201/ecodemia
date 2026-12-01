@@ -38,6 +38,7 @@
       sections: 'Sections', aboutHead: 'About', aboutUs: 'About Ecodemia', standards: 'Editorial standards',
       corrections: 'Corrections', vision: 'Vision', ownership: 'Ownership and funding', privacy: 'Privacy', terms: 'Terms of use', imprint: 'Imprint', support: 'Support us', supportShort: 'Support Us', service: 'Customer support', withdraw: 'Withdraw from contract',
       minRead: 'min read', sources: 'sources', source: 'source', checked: 'Checked', updated: 'Updated', published: 'Published', guest: 'Guest author:',
+      nlHead: 'Newsletter', nlText: 'The most important environmental news by email, free of charge.', nlEmail: 'Your email address', nlGo: 'Subscribe', nlPrivacy: 'Unsubscribe any time.', nlOk: 'Almost done: please click the link in the email we have just sent you.', nlBad: 'Please enter a valid email address.', nlRate: 'Too many attempts. Please try again later.', nlErr: 'That didn’t work. Please try again later.',
     },
     de: {
       climate: 'Klima', wildlife: 'Tierwelt', energy: 'Energie', living: 'Leben', tech: 'Technologie', policy: 'Politik',
@@ -46,6 +47,7 @@
       sections: 'Rubriken', aboutHead: 'Über uns', aboutUs: 'Über Ecodemia', standards: 'Redaktionelle Standards',
       corrections: 'Korrekturen', vision: 'Vision', ownership: 'Eigentum und Finanzierung', privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', imprint: 'Impressum', support: 'Unterstützen', supportShort: 'Unterstützen', service: 'Kundenservice', withdraw: 'Vertrag widerrufen',
       minRead: 'Min. Lesezeit', sources: 'Quellen', source: 'Quelle', checked: 'Geprüft', updated: 'Aktualisiert', published: 'Veröffentlicht', guest: 'Gastbeitrag:',
+      nlHead: 'Newsletter', nlText: 'Die wichtigsten Umweltnachrichten per E-Mail, kostenlos.', nlEmail: 'Ihre E-Mail-Adresse', nlGo: 'Anmelden', nlPrivacy: 'Jederzeit abbestellbar.', nlOk: 'Fast geschafft: Bitte klicken Sie auf den Link in der E-Mail, die wir Ihnen gerade geschickt haben.', nlBad: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', nlRate: 'Zu viele Versuche. Bitte versuchen Sie es später noch einmal.', nlErr: 'Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal.',
     },
   };
   function t(key) { return (T[lang] && T[lang][key]) || T.en[key] || key; }
@@ -202,7 +204,14 @@
     const li = (href, label, attr) => '<li><a href="' + href + '"' + (attr || '') + '>' + esc(label) + '</a></li>';
     host.outerHTML =
       '<footer class="site-footer"><div class="wrap">' +
-        '<div><a class="logo" href="' + href('home') + '">eco<b>demia</b></a><p>' + esc(t('tagline')) + '</p></div>' +
+        '<div><a class="logo" href="' + href('home') + '">eco<b>demia</b></a><p>' + esc(t('tagline')) + '</p>' +
+          '<form class="nl" id="nl-form" novalidate><label class="label" for="nl-email">' + esc(t('nlHead')) + '</label>' +
+          '<p class="nl-text">' + esc(t('nlText')) + '</p>' +
+          '<div class="nl-row"><input type="email" id="nl-email" autocomplete="email" required placeholder="' + esc(t('nlEmail')) + '" aria-label="' + esc(t('nlEmail')) + '">' +
+          '<button type="submit">' + esc(t('nlGo')) + '</button></div>' +
+          '<input type="text" name="website" class="withdraw-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+          '<p class="nl-note">' + esc(t('nlPrivacy')) + ' <a href="' + href('privacy') + '#newsletter">' + esc(t('privacy')) + '</a></p>' +
+          '<p class="nl-msg" role="status" hidden></p></form></div>' +
         '<div><span class="label">' + esc(t('sections')) + '</span><ul>' +
           SECTIONS.map(s => li(href(s), t(s))).join('') + li(href('live'), t('live')) +
         '</ul></div>' +
@@ -214,6 +223,28 @@
       '</div><div class="footer-base"><div class="wrap"><span>© 2026 Ecodemia</span><ul class="footer-legal">' +
         li(href('imprint'), t('imprint')) + li(href('privacy'), t('privacy')) + li(href('terms'), t('terms')) +
       '</ul>' + langToggle() + '</div></div></footer>';
+    newsletterForm();
+  }
+
+  // Newsletter sign-up (api/subscribe.js); Brevo sends a confirmation email
+  function newsletterForm() {
+    const form = document.getElementById('nl-form');
+    const input = form.querySelector('#nl-email'), btn = form.querySelector('button'), msg = form.querySelector('.nl-msg');
+    const say = text => { msg.textContent = text; msg.hidden = false; };
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      if (!input.value.trim() || !input.checkValidity()) { say(t('nlBad')); input.focus(); return; }
+      btn.disabled = true;
+      fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: input.value.trim(), lang, website: form.elements.website.value }),
+      }).then(r => {
+        btn.disabled = false;
+        if (r.status === 200) { say(t('nlOk')); form.querySelector('.nl-row').hidden = true; return; }
+        say(t(r.status === 400 ? 'nlBad' : r.status === 429 ? 'nlRate' : 'nlErr'));
+      }).catch(() => { btn.disabled = false; say(t('nlErr')); });
+    });
   }
 
 

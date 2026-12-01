@@ -52,6 +52,24 @@
       <span class="support-input"><span aria-hidden="true">€</span><input type="number" id="custom-amount" inputmode="numeric" min="3" max="400" step="1" value="20"></span>
     </div>
 
+    <fieldset class="support-optin">
+      <legend class="label" data-en="Stay in touch" data-de="In Verbindung bleiben">Stay in touch</legend>
+      <label class="optin"><input type="checkbox" id="opt-news"> <span data-en="Send me the newsletter with the most important environmental news." data-de="Ich möchte den Newsletter mit den wichtigsten Umweltnachrichten.">Send me the newsletter with the most important environmental news.</span></label>
+    </fieldset>
+
+    <fieldset class="support-voice" id="voice-row" aria-describedby="voice-note">
+      <legend class="voice-q" data-en="Do you want to voice your opinion and be consulted on major decisions?" data-de="Möchten Sie Ihre Meinung einbringen und zu wichtigen Entscheidungen gefragt werden?">Do you want to voice your opinion and be consulted on major decisions?</legend>
+      <div class="voice-choice">
+        <input type="radio" name="voice" id="voice-yes" value="yes"><label for="voice-yes" data-en="Yes" data-de="Ja">Yes</label>
+        <input type="radio" name="voice" id="voice-no" value="no"><label for="voice-no" data-en="No" data-de="Nein">No</label>
+      </div>
+      <p class="optin-note" id="voice-note" data-en="Please choose one; your support is the same either way. If you want emails, you confirm by a link we send you after payment and can unsubscribe at any time." data-de="Bitte wählen Sie eine Antwort; an Ihrer Unterstützung ändert sie nichts. Wenn Sie E-Mails möchten, bestätigen Sie das nach der Zahlung über einen Link und können sich jederzeit abmelden.">Please choose one; your support is the same either way. If you want emails, you confirm by a link we send you after payment and can unsubscribe at any time.</p>
+      <p class="support-msg" id="voice-msg" role="alert" hidden></p>
+    </fieldset>
+
+    <p class="optin-note" id="once-note" hidden data-en="Optional. You confirm by a link we email you after payment; you can unsubscribe at any time." data-de="Freiwillig. Sie bestätigen nach der Zahlung über einen Link per E-Mail und können sich jederzeit abmelden.">Optional. You confirm by a link we email you after payment; you can unsubscribe at any time.</p>
+    <p class="optin-note"><a href="/privacy#newsletter" data-en="Privacy policy" data-de="Datenschutzerklärung">Privacy policy</a></p>
+
     <button type="submit" class="support-cta" id="support-cta">Support with €10 a month</button>
     <p class="support-msg" id="support-msg" role="alert" hidden></p>
     <p class="support-note" data-en="You pay on Stripe’s secure checkout page: card, PayPal, Google Pay, Apple Pay (on Apple devices) or SEPA Direct Debit; one-time also by EPS. Monthly support renews every month until you cancel, which you can do at any time. 14-day right of withdrawal." data-de="Sie bezahlen auf der sicheren Bezahlseite von Stripe: Karte, PayPal, Google Pay, Apple Pay (auf Apple-Geräten) oder SEPA-Lastschrift; einmalig auch per EPS. Monatliche Unterstützung verlängert sich jeden Monat, bis Sie kündigen; das ist jederzeit möglich. 14 Tage Rücktrittsrecht.">You pay on Stripe’s secure checkout page: card, PayPal, Google Pay, Apple Pay (on Apple devices) or SEPA Direct Debit; one-time also by EPS. Monthly support renews every month until you cancel, which you can do at any time. 14-day right of withdrawal.</p>
@@ -63,7 +81,7 @@
       <p>Ecodemia steht am Anfang. Ihre Unterstützung finanziert den Journalismus, auch die Arbeit des Gründers und mit der Zeit ein Team. Mehr dazu: <a href="/vision">Vision</a> und <a href="/about#ownership">Wem Ecodemia gehört und wie es finanziert wird</a>.</p>
 
       <h2>Mitreden</h2>
-      <p>Wer monatlich unterstützt und das möchte, wird über wichtige Neuigkeiten informiert. Außerdem wird es einen Weg geben, die eigene Meinung zur Entwicklung von Ecodemia einzubringen, zum Beispiel bei Online-Treffen. Wenn Sie informiert werden möchten, schreiben Sie an <a href="mailto:info@ecodemia.org">info@ecodemia.org</a>. Ein Stimmrecht, Anteile oder Einfluss auf die Berichterstattung sind damit nicht verbunden. <a href="/vision#voice">Mehr dazu</a></p>
+      <p>Wer monatlich unterstützt und das möchte, wird über wichtige Neuigkeiten informiert. Außerdem wird es einen Weg geben, die eigene Meinung zur Entwicklung von Ecodemia einzubringen, zum Beispiel bei Online-Treffen. Wenn Sie das möchten, wählen Sie oben „Ja“. Ein Stimmrecht, Anteile oder Einfluss auf die Berichterstattung sind damit nicht verbunden. <a href="/vision#voice">Mehr dazu</a></p>
 
       <h2>Gut zu wissen</h2>
       <ul>
@@ -83,7 +101,7 @@
       <p>Ecodemia is just starting out. Support pays for its journalism, including the founder’s work and, in time, a team. Read more: <a href="/vision">Vision</a> and <a href="/about#ownership">Who owns Ecodemia and how it is funded</a>.</p>
 
       <h2>Have your say</h2>
-      <p>If you support Ecodemia monthly and would like to be informed, you will be told about major updates. There will also be a way to voice your opinion on how Ecodemia develops, for example in online meetings. If you want to be informed, write to <a href="mailto:info@ecodemia.org">info@ecodemia.org</a>. This brings no vote, no ownership and no influence on what is reported. <a href="/vision#voice">Read more</a></p>
+      <p>If you support Ecodemia monthly and would like to be informed, you will be told about major updates. There will also be a way to voice your opinion on how Ecodemia develops, for example in online meetings. If you would like that, choose “Yes” above. This brings no vote, no ownership and no influence on what is reported. <a href="/vision#voice">Read more</a></p>
 
       <h2>Good to know</h2>
       <ul>
@@ -147,6 +165,7 @@
     onceLabel: 'Ihr Betrag in Euro (3–400)',
     otherLabel: 'Ihr monatlicher Betrag in Euro (3–400)',
     busy: 'Weiter zu Stripe …',
+    voice: 'Bitte wählen Sie Ja oder Nein.',
     input: 'Bitte geben Sie einen ganzen Betrag zwischen 3 € und 400 € ein.',
     rate: 'Zu viele Versuche. Bitte versuchen Sie es in ein paar Minuten noch einmal.',
     unavailable: 'Die Online-Zahlung ist noch nicht verfügbar. Bitte versuchen Sie es später noch einmal oder schreiben Sie an info@ecodemia.org.',
@@ -158,6 +177,7 @@
     onceLabel: 'Your amount in euros (3–400)',
     otherLabel: 'Your monthly amount in euros (3–400)',
     busy: 'Opening Stripe …',
+    voice: 'Please choose yes or no.',
     input: 'Please enter a whole amount between €3 and €400.',
     rate: 'Too many attempts. Please try again in a few minutes.',
     unavailable: 'Online payment isn’t available yet. Please try again later or write to info@ecodemia.org.',
@@ -179,6 +199,9 @@
     var other = !once && form.amount.value === 'other';
     monthlyAmounts.hidden = once;
     customRow.hidden = !(once || other);
+    document.getElementById('voice-row').hidden = once;
+    document.getElementById('once-note').hidden = !once;
+    if (once || form.voice.value) document.getElementById('voice-msg').hidden = true;
     customLabel.textContent = once ? TXT.onceLabel : TXT.otherLabel;
     var a = selected();
     cta.textContent = valid(a) ? (once ? TXT.once(a) : TXT.monthly(a)) : TXT.pick;
@@ -203,12 +226,25 @@
     e.preventDefault();
     var a = selected();
     if (!valid(a)) { fail(TXT.input); custom.focus(); return; }
+    // Monthly: an answer to the question is needed, neither is preselected
+    if (freq() === 'monthly' && !form.voice.value) {
+      var vm = document.getElementById('voice-msg');
+      vm.textContent = TXT.voice;
+      vm.hidden = false;
+      document.getElementById('voice-yes').focus();
+      document.getElementById('voice-row').scrollIntoView({ block: 'center' });
+      return;
+    }
     cta.disabled = true;
     cta.textContent = TXT.busy;
     fetch('/api/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ mode: freq(), amount: a, lang: isDE ? 'de' : 'en' }),
+      body: JSON.stringify({
+        mode: freq(), amount: a, lang: isDE ? 'de' : 'en',
+        newsletter: document.getElementById('opt-news').checked,
+        voice: freq() === 'monthly' && form.voice.value === 'yes',
+      }),
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, data: d }; });
     }).then(function (r) {

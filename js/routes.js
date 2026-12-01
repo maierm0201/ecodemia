@@ -24,6 +24,7 @@
     terms:    { en: '/terms',    de: '/de/nutzungsbedingungen' },
     service:  { en: '/customer-support', de: '/de/kundenservice' },
     withdraw: { en: '/withdraw', de: '/de/vertrag-widerrufen' },
+    subscribed: { en: '/newsletter/confirmed', de: '/de/newsletter/bestaetigt' },
     thanks:   { en: '/support/thanks', de: '/de/unterstuetzen/danke' },
   };
   const SECTIONS = ['climate', 'wildlife', 'energy', 'living', 'tech', 'policy'];

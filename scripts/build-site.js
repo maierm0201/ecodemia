@@ -135,6 +135,13 @@ const PAGES = {
     desc: { en: 'Withdraw online from your support contract with Ecodemia within 14 days, without giving a reason. You receive a confirmation of receipt by email at once.',
             de: 'Widerrufen Sie Ihre Unterstützung von Ecodemia innerhalb von 14 Tagen online und ohne Angabe von Gründen. Die Bestätigung kommt sofort per E-Mail.' },
   },
+  subscribed: {
+    tpl: 'subscribed_page/code.html', noindex: true,
+    title: { en: 'Subscription Confirmed | Ecodemia', de: 'Anmeldung bestätigt | Ecodemia' },
+    ogTitle: { en: 'Subscription confirmed', de: 'Anmeldung bestätigt' },
+    desc: { en: 'Your subscription to emails from Ecodemia is confirmed. You can unsubscribe at any time using the link at the end of every email we send you.',
+            de: 'Ihre Anmeldung zu E-Mails von Ecodemia ist bestätigt. Sie können sich jederzeit über den Link am Ende jeder E-Mail wieder von Ecodemia abmelden.' },
+  },
   thanks: {
     tpl: 'thanks_page/code.html', noindex: true,
     title: { en: 'Thank You for Supporting Ecodemia | Ecodemia', de: 'Danke für Ihre Unterstützung | Ecodemia' },
