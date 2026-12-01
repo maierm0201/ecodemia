@@ -79,8 +79,8 @@ const PAGES = {
     tpl: 'live_updates/code.html',
     title: { en: 'Live Environmental News Headlines | Ecodemia', de: 'Umwelt-Nachrichten aktuell: Schlagzeilen | Ecodemia' },
     ogTitle: { en: 'Live environmental headlines', de: 'Aktuelle Umweltschlagzeilen' },
-    desc: { en: 'Environmental headlines from The Conversation, the EU Commission, the EEA, Global Voices and CleanTechnica, refreshed throughout the day, with links.',
-            de: 'Umweltschlagzeilen von The Conversation, EU-Kommission, EEA, Global Voices und CleanTechnica, mehrmals täglich aktualisiert und mit Link zur Quelle.' },
+    desc: { en: 'Environmental headlines from The Conversation, Mongabay, the EU Commission, EEA, Global Voices and CleanTechnica, each with a link to the source.',
+            de: 'Umweltschlagzeilen von The Conversation, Mongabay, EU-Kommission, EEA, Global Voices und CleanTechnica, mehrmals täglich neu, mit Link zur Quelle.' },
   },
   about: {
     tpl: 'about_page/code.html',

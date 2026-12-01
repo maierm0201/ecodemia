@@ -8,15 +8,18 @@
  * throughout the day without any cron job.
  */
 
-// Only sources whose licence allows reuse on a site with income (checked 30 Nov 2026):
-// The Conversation CC BY-ND, European Commission CC BY 4.0, EEA reuse with credit,
+// Only sources whose licence allows reuse on a site with income (checked 30 Nov and 1 Dec 2026):
+// The Conversation and Mongabay CC BY-ND 4.0, European Commission CC BY 4.0, EEA reuse with credit,
 // Global Voices CC BY; CleanTechnica allows short quotes with a link. We show the
-// unchanged headline, the source and a link. `max` keeps one source from filling the page.
+// unchanged headline, the author, the source and a link. `max` keeps one source from filling
+// the page; needAuthor drops items whose byline cannot be read; institution
+// feeds have no personal bylines.
 const FEEDS = [
   { source: 'The Conversation',    max: 18, url: 'https://theconversation.com/europe/topics/climate-change-27/articles.atom' },
   { source: 'The Conversation',    max: 18, url: 'https://theconversation.com/global/environment/articles.atom' },
-  { source: 'European Commission', max: 8,  url: 'https://climate.ec.europa.eu/node/2/rss_en' },
-  { source: 'European Environment Agency', max: 8, url: 'https://www.eea.europa.eu/en/newsroom/rss-feeds/eeas-press-releases-rss/rss.xml' },
+  { source: 'Mongabay',            max: 14, url: 'https://news.mongabay.com/feed/', needAuthor: true },
+  { source: 'European Commission', max: 8, institution: true,  url: 'https://climate.ec.europa.eu/node/2/rss_en' },
+  { source: 'European Environment Agency', max: 8, institution: true, url: 'https://www.eea.europa.eu/en/newsroom/rss-feeds/eeas-press-releases-rss/rss.xml' },
   { source: 'Global Voices',       max: 8,  url: 'https://globalvoices.org/-/topics/environment/feed/' },
   { source: 'CleanTechnica',       max: 10, url: 'https://cleantechnica.com/feed/', onlyTagged: true },
 ];
@@ -60,6 +63,23 @@ function atomLink(xml) {
   return m ? m[1] : '';
 }
 
+// Byline from the feed: "A", "A, B", "A, B and C"; more names become "A, B, C et al."
+// Returns '' if there is none, null if it is unreadable (names run together without a
+// separator, as in "Jane DoeJohn Roe": better left out than misspelled).
+function byline(item, source) {
+  let names = (item.match(/<author[\s>][\s\S]*?<\/author>/gi) || [])
+    .map(a => stripHtml(tag(a, 'name'))).filter(Boolean)
+    .map(n => n.split(',')[0].trim()); // Atom: "Name, title, institution"
+  if (!names.length) {
+    const creator = stripHtml(tag(item, 'dc:creator'));
+    names = creator ? [creator] : [];
+  }
+  names = [...new Set(names)].filter(n => n.toLowerCase().replace(/\.com$/, '') !== source.toLowerCase());
+  if (names.some(n => /\p{Ll}\p{Lu}/u.test(n.replace(/\b(Mc|Mac|De|Di|Du|La|Le|Van|Fitz)(?=\p{Lu})/gu, '')) || /\p{Lu}{2}\p{Ll}/u.test(n) || n.length > 80)) return null;
+  if (names.length > 3) return names.slice(0, 3).join(', ') + ' et al.';
+  return names.length > 1 ? names.slice(0, -1).join(', ') + ' & ' + names[names.length - 1] : (names[0] || '');
+}
+
 function categorize(text) {
   const t = text.toLowerCase();
   for (const [cat, pattern] of Object.entries(CATEGORY_PATTERNS)) {
@@ -89,10 +109,12 @@ async function fetchFeed(feed) {
         title,
         link,
         source: feed.source,
+        author: feed.institution ? '' : byline(item, feed.source),
         date: isNaN(date) ? null : date.toISOString(),
         category: categorize(title + ' ' + desc),
       };
-    }).filter(i => i.title && /^https?:\/\//i.test(i.link) && (!feed.onlyTagged || i.category)); // onlyTagged: skip product news
+    }).filter(i => i.title && /^https?:\/\//i.test(i.link) && (!feed.onlyTagged || i.category) // onlyTagged: skip product news
+      && (!feed.needAuthor || i.author !== null)).map(i => Object.assign(i, { author: i.author || '' }));
   } catch {
     return []; // one dead feed must not break the endpoint
   } finally {
@@ -110,7 +132,7 @@ module.exports = async (req, res) => {
     // one entry per article, and at most `max` per source
     .filter(i => !seen.has(i.link) && seen.add(i.link))
     .filter(i => (perSource[i.source] = (perSource[i.source] || 0) + 1) <= FEEDS.find(f => f.source === i.source).max)
-    .slice(0, 60);
+    .slice(0, 66);
 
   res.setHeader('Cache-Control', 's-maxage=3600, stale-while-revalidate=86400');
   res.setHeader('Access-Control-Allow-Origin', '*');

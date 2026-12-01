@@ -38,7 +38,7 @@
   <section class="wire" aria-labelledby="wire-h">
     <div class="wire-head">
       <h2 id="wire-h"><i></i><span id="wire-title">Live from other newsrooms</span></h2>
-      <p id="wire-note">The Conversation · EU Commission · EEA · Global Voices · CleanTechnica</p>
+      <p id="wire-note">The Conversation · Mongabay · EU Commission · EEA · Global Voices · CleanTechnica</p>
     </div>
     <ul id="wire-list"></ul>
     <a class="more" href="/live" id="wire-more">All live updates →</a>
@@ -112,7 +112,7 @@
     var items = (data.items || []).filter(function (i) { return i.title && i.link; }).slice(0, 5);
     if (!items.length) throw 0;
     document.getElementById('wire-list').innerHTML = items.map(function (i) {
-      return '<li><a href="' + esc(i.link) + '" target="_blank" rel="noopener"><span>' + esc(i.source) + ' · ' + esc(relTime(i.date)) + '</span><span>' + esc(i.title) + ' ↗</span></a></li>';
+      return '<li><a href="' + esc(i.link) + '" target="_blank" rel="noopener"><span>' + esc(i.source) + (i.author ? ' · ' + esc(i.author) : '') + ' · ' + esc(relTime(i.date)) + '</span><span>' + esc(i.title) + ' ↗</span></a></li>';
     }).join('');
   }).catch(function () {
     document.getElementById('wire-list').innerHTML = '<li style="font-family:var(--f-body);color:#b9c6bf;padding:10px 0">' + (isDE ? 'Gerade nicht verfügbar.' : 'Not available right now.') + '</li>';
