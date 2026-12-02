@@ -32,8 +32,9 @@ async function brevo(path, body) {
   });
   if (res.ok) return true;
   const data = await res.json().catch(() => ({}));
-  // Status and code only: Brevo's messages can contain the address
-  const err = new Error('Brevo ' + res.status + ' ' + String(data.code || ''));
+  // Brevo's messages can contain the address, so anything like one is cut out
+  const note = String(data.message || '').replace(/\S+@\S+/g, '[address]').slice(0, 160);
+  const err = new Error('Brevo ' + res.status + ' ' + String(data.code || '') + ' ' + note);
   err.status = res.status;
   throw err;
 }
