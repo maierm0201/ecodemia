@@ -7,8 +7,8 @@ subtitle_de: "Deutschland hat die 65-Prozent-Regel abgeschafft, Österreich erla
 date: 2026-11-23
 checked: 2026-11-25
 updated: 2026-12-04
-update_note: "Updated the status of the green gas quota law, which the government did not present by the 1 December 2026 deadline; corrected the efficiency of condensing boilers and the heat costs calculated from it (4 December)."
-update_note_de: "Stand zum Gesetz über die Grüngasquote ergänzt, das die Bundesregierung nicht bis zur Frist am 1. Dezember 2026 vorgelegt hat; Wirkungsgrad von Brennwertkesseln und die daraus berechneten Wärmekosten korrigiert (4. Dezember)."
+update_note: "Updated the status of the green gas quota law, which the government did not present by the 1 December 2026 deadline; corrected the efficiency of condensing boilers and the heat costs calculated from it; added a table comparing running costs (4 December)."
+update_note_de: "Stand zum Gesetz über die Grüngasquote ergänzt, das die Bundesregierung nicht bis zur Frist am 1. Dezember 2026 vorgelegt hat; Wirkungsgrad von Brennwertkesseln und die daraus berechneten Wärmekosten korrigiert; Vergleichstabelle der Betriebskosten ergänzt (4. Dezember)."
 key_facts: |
   - On 29 July 2026, Germany abolished its 65 % renewable requirement for new heating systems; from 2029, new gas boilers need a rising share of green fuel
   - Heat pumps outsold gas boilers in Germany for the first time in 2025 (IEA)
@@ -51,6 +51,15 @@ body_de: |
   Nach Eurostat-Zahlen für das erste Halbjahr 2026 zahlten Haushalte in Deutschland im Schnitt 36,2 Euro pro 100 Kilowattstunden Strom und 11,6 Euro pro 100 Kilowattstunden Gas. In Österreich waren es 32,6 Euro für Strom und 12,4 Euro für Gas.[^5]
 
   Eine grobe Schätzung von Ecodemia: Bei einer Jahresarbeitszahl von 3,3 und diesen Durchschnittspreisen kostet eine Kilowattstunde Wärme aus der Wärmepumpe in Deutschland etwa 11,0 Cent und in Österreich 9,9 Cent. Ein moderner Brennwertkessel wandelt etwa 95 bis 98 Prozent der Energie im Gas in Wärme um, gemessen am Brennwert, auf den sich auch die Gaspreise beziehen.[^12][^13] Seine Wärme kostet damit etwas mehr als das Gas: rund 11,8 bis 12,2 Cent pro Kilowattstunde in Deutschland und 12,7 bis 13,1 Cent in Österreich. In beiden Ländern ist die Wärmepumpe im Betrieb günstiger, in Deutschland allerdings nur knapp. Nicht eingerechnet sind Anschaffungskosten, spezielle Wärmepumpentarife sowie der steigende CO₂-Preis und die Biotreppe, die Gas teurer machen werden.
+
+  | Cent pro Kilowattstunde | Deutschland | Österreich |
+  |---|---|---|
+  | Wärme aus der Wärmepumpe | 11,0 | 9,9 |
+  | Wärme aus dem Brennwertkessel | 11,8–12,2 | 12,7–13,1 |
+  | Strompreis | 36,2 | 32,6 |
+  | Gaspreis | 11,6 | 12,4 |
+
+  Strom- und Gaspreise: Eurostat, erstes Halbjahr 2026.[^5] Wärmekosten: grobe Schätzung von Ecodemia mit einer Jahresarbeitszahl von 3,3 für die Wärmepumpe und einem Wirkungsgrad von 95 bis 98 Prozent für den Brennwertkessel.[^4][^12][^13]
 
   ## Österreich: kein Gas im Neubau
 
@@ -96,6 +105,15 @@ The Fraunhofer Institute for Solar Energy Systems tested heat pumps in the field
 Eurostat figures for the first half of 2026 show German households paying an average of 36.2 euros per 100 kilowatt hours of electricity and 11.6 euros per 100 kilowatt hours of gas. Austrian households paid 32.6 euros for electricity and 12.4 euros for gas.[^5]
 
 Ecodemia's rough estimate: at a performance factor of 3.3 and these average prices, a kilowatt hour of heat from a heat pump comes to about 11.0 cents in Germany and 9.9 cents in Austria. A modern condensing boiler turns about 95 to 98 percent of the energy in the gas into heat, measured against the gross calorific value on which gas prices are also based.[^12][^13] Its heat therefore costs a little more than the gas: roughly 11.8 to 12.2 cents per kilowatt hour in Germany and 12.7 to 13.1 cents in Austria. In both countries the heat pump is cheaper to run, though in Germany the gap is small. The estimate leaves out purchase costs, special heat pump tariffs, and the rising CO₂ price and bio-fuel quota that will push up the cost of gas.
+
+| Cents per kilowatt hour | Germany | Austria |
+|---|---|---|
+| Heat from a heat pump | 11.0 | 9.9 |
+| Heat from a condensing boiler | 11.8–12.2 | 12.7–13.1 |
+| Electricity price | 36.2 | 32.6 |
+| Gas price | 11.6 | 12.4 |
+
+Electricity and gas prices: Eurostat, first half of 2026.[^5] Heat costs: a rough calculation by Ecodemia, assuming a seasonal performance factor of 3.3 for the heat pump and an efficiency of 95 to 98 percent for the condensing boiler.[^4][^12][^13]
 
 ## Austria: no gas in new buildings
 
