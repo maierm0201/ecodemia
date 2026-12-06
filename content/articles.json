@@ -1,5 +1,24 @@
 [
   {
+    "slug": "bayer-roundup-settlement-glyphosate",
+    "title": "Bayer's 7.25 Billion Dollar Roundup Deal: What It Settles, and What It Doesn't",
+    "title_de": "Bayers Roundup-Vergleich: Was 7,25 Milliarden Dollar regeln und was nicht",
+    "subtitle": "A US court has signed off on Bayer's settlement of claims that its weedkiller Roundup caused cancer. Worth up to 7.25 billion US dollars over up to 21 years, the deal comes after a Supreme Court ruling that made new lawsuits harder. The question of whether glyphosate causes cancer remains open, and the EU has approved the substance until 2033.",
+    "subtitle_de": "Ein US-Gericht hat Bayers Vergleich zu Klagen gebilligt, wonach der Unkrautvernichter Roundup Krebs verursacht haben soll. Der Vergleich hat einen Wert von bis zu 7,25 Milliarden US-Dollar über bis zu 21 Jahre und folgt auf ein Urteil des Obersten Gerichtshofs, das neue Klagen erschwert. Ob Glyphosat Krebs verursacht, bleibt umstritten; in der EU ist es bis 2033 zugelassen.",
+    "date": "2026-12-06",
+    "category": "policy",
+    "cover_image": "/assets/images/roundup-sprayer-terragator.jpg",
+    "excerpt": "Without admitting liability, Bayer will pay up to 7.25 billion US dollars to resolve current and future Roundup cancer claims. What the settlement covers, where the science stands, and which rules apply in Germany, Austria and Switzerland.",
+    "excerpt_de": "Ohne Haftung einzuräumen, zahlt Bayer bis zu 7,25 Milliarden US-Dollar, um laufende und künftige Roundup-Krebsklagen beizulegen. Was der Vergleich umfasst, wo die Forschung steht und welche Regeln in Deutschland, Österreich und der Schweiz gelten.",
+    "read_time": 14,
+    "read_time_de": 14,
+    "source_count": 53,
+    "checked": "2026-12-06",
+    "updated": "",
+    "cover_alt": "A yellow self-propelled sprayer with wide booms drives across a bare, dusty field towards the camera, trees behind it",
+    "cover_alt_de": "Eine gelbe selbstfahrende Spritze mit breitem Gestänge fährt über einen kahlen, staubigen Acker auf die Kamera zu, dahinter Bäume"
+  },
+  {
     "slug": "ai-data-centres-electricity",
     "title": "The Power Hunger of AI: What Data Centres Really Use, and Emit",
     "title_de": "Der Stromhunger der KI: Was Rechenzentren wirklich verbrauchen und ausstoßen",
