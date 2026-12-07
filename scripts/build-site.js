@@ -50,6 +50,7 @@ const PUBLIC = [
   '404.html',
   'favicon.ico',
   'site.webmanifest',
+  '10d1f3205d007cb3b46dd63b9741e769.txt', // IndexNow key (public by design, see .github/workflows/indexnow.yml)
 ];
 
 const SECTIONS = R.SECTIONS;
