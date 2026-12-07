@@ -262,6 +262,11 @@ function orgNodes() {
       correctionsPolicy: abs(R.url('about', 'en')) + '#corrections',
       ownershipFundingInfo: abs(R.url('about', 'en')) + '#ownership',
       founder: { '@type': 'Person', name: 'Michael Maier' },
+      sameAs: [
+        'https://www.instagram.com/ecodemia_org/',
+        'https://www.linkedin.com/company/ecodemia-org',
+        'https://www.youtube.com/channel/UCH3h8rGWFljjFN9h4rlG0hg',
+      ],
     },
     { '@type': 'WebSite', '@id': WEBSITE_ID, url: SITE + '/', name: 'Ecodemia', inLanguage: ['en', 'de'], publisher: { '@id': ORG_ID } },
   ];

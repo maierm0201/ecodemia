@@ -38,6 +38,7 @@
       sections: 'Sections', aboutHead: 'About', aboutUs: 'About Ecodemia', standards: 'Editorial standards',
       corrections: 'Corrections', vision: 'Vision', ownership: 'Ownership and funding', privacy: 'Privacy', terms: 'Terms of use', imprint: 'Imprint', support: 'Support us', supportShort: 'Support Us', service: 'Customer support', withdraw: 'Withdraw from contract',
       minRead: 'min read', sources: 'sources', source: 'source', checked: 'Checked', updated: 'Updated', published: 'Published', guest: 'Guest author:',
+      follow: 'Follow Ecodemia', onNet: 'Ecodemia on',
       nlHead: 'Newsletter', nlText: 'The most important environmental news by email, free of charge.', nlEmail: 'Your email address', nlGo: 'Subscribe', nlPrivacy: 'Unsubscribe any time.', nlOk: 'Almost done: please click the link in the email we have just sent you.', nlBad: 'Please enter a valid email address.', nlRate: 'Too many attempts. Please try again later.', nlErr: 'That didn’t work. Please try again later.',
     },
     de: {
@@ -47,6 +48,7 @@
       sections: 'Rubriken', aboutHead: 'Über uns', aboutUs: 'Über Ecodemia', standards: 'Redaktionelle Standards',
       corrections: 'Korrekturen', vision: 'Vision', ownership: 'Eigentum und Finanzierung', privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', imprint: 'Impressum', support: 'Unterstützen', supportShort: 'Unterstützen', service: 'Kundenservice', withdraw: 'Vertrag widerrufen',
       minRead: 'Min. Lesezeit', sources: 'Quellen', source: 'Quelle', checked: 'Geprüft', updated: 'Aktualisiert', published: 'Veröffentlicht', guest: 'Gastbeitrag:',
+      follow: 'Ecodemia folgen', onNet: 'Ecodemia auf',
       nlHead: 'Newsletter', nlText: 'Die wichtigsten Umweltnachrichten per E-Mail, kostenlos.', nlEmail: 'Ihre E-Mail-Adresse', nlGo: 'Anmelden', nlPrivacy: 'Jederzeit abbestellbar.', nlOk: 'Fast geschafft: Bitte klicken Sie auf den Link in der E-Mail, die wir Ihnen gerade geschickt haben.', nlBad: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', nlRate: 'Zu viele Versuche. Bitte versuchen Sie es später noch einmal.', nlErr: 'Das hat nicht geklappt. Bitte versuchen Sie es später noch einmal.',
     },
   };
@@ -122,6 +124,13 @@
     { href: href('live'), key: 'live' }, { href: href('about'), key: 'about' },
   ]);
   const MENU_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+  // Social profiles (also listed as sameAs in the JSON-LD, scripts/build-site.js)
+  const ICON = d => '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+  const SOCIAL = [
+    { name: 'Instagram', url: 'https://www.instagram.com/ecodemia_org/', svg: ICON('<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor"/>') },
+    { name: 'LinkedIn', url: 'https://www.linkedin.com/company/ecodemia-org', svg: ICON('<rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M8 10.5v6M8 7.6v.1M11.5 16.5v-6M11.5 13c0-1.6 1-2.6 2.4-2.6s2.1 1 2.1 2.6v3.5"/>') },
+    { name: 'YouTube', url: 'https://www.youtube.com/channel/UCH3h8rGWFljjFN9h4rlG0hg', svg: ICON('<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.2 9.4v5.2l4.4-2.6z" fill="currentColor"/>') },
+  ];
   const CLOSE_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 
   function langToggle() {
@@ -205,6 +214,8 @@
     host.outerHTML =
       '<footer class="site-footer"><div class="wrap">' +
         '<div><a class="logo" href="' + href('home') + '">eco<b>demia</b></a><p>' + esc(t('tagline')) + '</p>' +
+          '<ul class="footer-social" aria-label="' + esc(t('follow')) + '">' + SOCIAL.map(s =>
+            '<li><a href="' + s.url + '" target="_blank" rel="me noopener" aria-label="' + esc(t('onNet') + ' ' + s.name) + '" title="' + s.name + '">' + s.svg + '</a></li>').join('') + '</ul>' +
           '<form class="nl" id="nl-form" novalidate><label class="label" for="nl-email">' + esc(t('nlHead')) + '</label>' +
           '<p class="nl-text">' + esc(t('nlText')) + '</p>' +
           '<div class="nl-row"><input type="email" id="nl-email" autocomplete="email" required placeholder="' + esc(t('nlEmail')) + '" aria-label="' + esc(t('nlEmail')) + '">' +
