@@ -41,7 +41,7 @@ body_de: |
   - **Netzentgelte:** 9,2 Cent und damit 1,7 Cent unter dem Vorjahr, weil der Bund inzwischen die Übertragungsnetzentgelte bezuschusst
   - **Steuern, Abgaben und Umlagen:** 12,6 Cent
 
-  Zusammengenommen machen Netzentgelte, Steuern und Abgaben mehr als die Hälfte dessen aus, was Haushalte zahlen. Die höheren Großhandelspreise seit Beginn des Iran-Kriegs schlagen sich inzwischen in den Angeboten für Neukunden nieder, ergänzt der BDEW.[^3]
+  Zusammengenommen machen Netzentgelte, Steuern und Abgaben mehr als die Hälfte dessen aus, was Haushalte zahlen. Die gestiegenen Großhandelspreise infolge des Kriegs, den die USA und Israel Ende Februar mit Angriffen auf den Iran begonnen haben, schlagen sich inzwischen in den Angeboten für Neukunden nieder, ergänzt der BDEW.[^3][^6] Deutschland bezieht kein Flüssigerdgas direkt aus Katar, doch die Mengen aus Katar und den Vereinigten Arabischen Emiraten fehlen auf dem Weltmarkt und treiben die Großhandelspreise für Gas; weil die meisten Versorger langfristig im Voraus einkaufen, kommen solche Anstiege nur nach und nach bei den Kunden an, so der BDEW.[^7]
 
   ## Deutschland, Österreich und die Schweiz im Vergleich
 
@@ -49,7 +49,7 @@ body_de: |
 
   Österreichs Haushalte können 2027 im bisherigen Abrechnungssystem mit um durchschnittlich 3,6 Prozent niedrigeren Netzentgelten rechnen, wie aus einem Entwurf der Regulierungsbehörde E-Control hervorgeht. Ein Haushalt mit 3.500 Kilowattstunden Jahresverbrauch spart dadurch rund 15 Euro, mit dem neuen Leistungspreis wären es im Schnitt 5,7 Prozent oder rund 24 Euro. Die bisherige Pauschale soll spätestens Mitte 2028 einem Leistungspreis weichen, der sich nach den Verbrauchsspitzen richtet. Regional gibt es große Unterschiede: Im bisherigen System sinken die Entgelte in Niederösterreich um 12 Prozent, in Kärnten steigen sie um 9,6 Prozent.[^4]
 
-  In der Schweiz werden die Tarife einmal pro Jahr festgelegt. Laut der Regulierungsbehörde ElCom zahlt ein typischer Haushalt mit 4.500 Kilowattstunden Verbrauch 2027 im Median 26,5 Rappen pro Kilowattstunde, 1,2 Rappen weniger als 2026. Das entspricht einem Minus von rund 4 Prozent oder 1.194 Franken im Jahr. Der Energieteil des Tarifs geht von 12,11 auf 11,35 Rappen zurück, der Netztarif klettert dagegen von 10,73 auf 10,94 Rappen.[^5] Der starke Anstieg der Großhandelspreise nach Beginn des Iran-Kriegs im März 2026 sei in den Tarifen 2027 kaum zu sehen und könnte sich erst in späteren Jahren bemerkbar machen, so die ElCom.[^5]
+  In der Schweiz werden die Tarife einmal pro Jahr festgelegt. Laut der Regulierungsbehörde ElCom zahlt ein typischer Haushalt mit 4.500 Kilowattstunden Verbrauch 2027 im Median 26,5 Rappen pro Kilowattstunde, 1,2 Rappen weniger als 2026. Das entspricht einem Minus von rund 4 Prozent oder 1.194 Franken im Jahr. Der Energieteil des Tarifs geht von 12,11 auf 11,35 Rappen zurück, der Netztarif klettert dagegen von 10,73 auf 10,94 Rappen.[^5] Der starke Anstieg der Großhandelspreise, den der Krieg seit März 2026 ausgelöst hat, sei in den Tarifen 2027 kaum zu sehen und könnte sich erst in späteren Jahren bemerkbar machen, so die ElCom.[^5]
 
   ## Warum die Preise wieder steigen könnten
 
@@ -63,7 +63,7 @@ body_de: |
 
   ---
 
-  **Quellen:** [IEA: Electricity 2026, Kapitel Preise](https://www.iea.org/reports/electricity-2026/prices) · [Euronews zu Eurostat-Haushaltspreisen, erstes Halbjahr 2026 (12. Nov. 2026)](https://www.euronews.com/2026/11/12/eu-household-electricity-and-gas-prices-fell-in-the-first-half-of-2026-who-pays-the-most) · [BDEW-Strompreisanalyse Herbst 2026](https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/) · [ORF: Netzentgelte für Strom sinken 2027 (29. Okt. 2026)](https://orf.at/stories/3446525/) · [ElCom: Leicht sinkende Strompreise 2027 (8. Sept. 2026)](https://www.admin.ch/de/newnsb/1miE201yRzoA)
+  **Quellen:** [IEA: Electricity 2026, Kapitel Preise](https://www.iea.org/reports/electricity-2026/prices) · [Euronews zu Eurostat-Haushaltspreisen, erstes Halbjahr 2026 (12. Nov. 2026)](https://www.euronews.com/2026/11/12/eu-household-electricity-and-gas-prices-fell-in-the-first-half-of-2026-who-pays-the-most) · [BDEW-Strompreisanalyse Herbst 2026](https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/) · [ORF: Netzentgelte für Strom sinken 2027 (29. Okt. 2026)](https://orf.at/stories/3446525/) · [ElCom: Leicht sinkende Strompreise 2027 (8. Sept. 2026)](https://www.admin.ch/de/newnsb/1miE201yRzoA) · [AP via KSAT: Frust beim Doha-Forum über den andauernden Krieg zwischen den USA und dem Iran (5. Dez. 2026)](https://www.ksat.com/news/world/2026/12/05/leaders-at-doha-forum-voice-frustration-as-us-iran-war-and-gaza-strikes-drag-on/) · [BDEW: Iran-Krieg, Gas, Energiepreise und Versorgungssicherheit (14. Apr. 2026)](https://www.bdew.de/energie/iran-krieg-gas-energiepreise-versorgungssicherheit/)
 ---
 On a sunny afternoon, electricity on the wholesale market in parts of Europe can trade below zero. The bills that land in households' letterboxes, though, have outpaced pay rises. From 2019 to 2024, household power prices across the EU went up by 36 percent on average, the International Energy Agency (IEA) reports. In the same years, a two-earner couple with two children saw net earnings grow by 25 percent, and general inflation reached 22 percent.[^1]
 
@@ -79,7 +79,7 @@ The German bill illustrates the split. The energy industry association BDEW puts
 - **Grid fees:** 9.2 cents, which is 1.7 cents below last year because the federal government now subsidises transmission grid fees
 - **Taxes, levies and surcharges:** 12.6 cents
 
-Taken together, grid fees, taxes and levies are more than half of what households pay. Higher wholesale prices since the Iran war began are now feeding into tariffs offered to new customers, the BDEW adds.[^3]
+Taken together, grid fees, taxes and levies are more than half of what households pay. Wholesale prices have risen because of the war that the US and Israel started with attacks on Iran at the end of February, and this is now feeding into tariffs offered to new customers, the BDEW adds.[^3][^6] Germany buys no LNG directly from Qatar, but the gas exported by Qatar and the United Arab Emirates is missing from the world market, which pushes up wholesale gas prices; because most suppliers buy energy well in advance, such increases reach customers only gradually, according to the BDEW.[^7]
 
 ## Germany, Austria and Switzerland compared
 
@@ -87,7 +87,7 @@ Eurostat figures for the first half of 2026 show EU households paying 28.3 euros
 
 Under the current billing system, Austria's households can expect grid fees to drop by an average of 3.6 percent in 2027, according to a draft from the regulator E-Control. A household that uses 3,500 kilowatt hours a year would save around 15 euros; under the new capacity-based tariff, the average saving would be 5.7 percent, or about 24 euros. The current flat charge is to give way, by mid-2028 at the latest, to a capacity charge linked to peak use. Regional differences are large: under the existing system, Lower Austria's fees drop by 12 percent, while Carinthia's go up by 9.6 percent.[^4]
 
-In Switzerland, tariffs are set once a year. The regulator ElCom says a typical household consuming 4,500 kilowatt hours will pay a median of 26.5 Rappen per kilowatt hour in 2027, which is 1.2 Rappen less than in 2026. That works out to a fall of about 4 percent, or 1,194 francs a year. The energy part of the tariff drops from 12.11 to 11.35 Rappen, but the grid tariff goes up from 10.73 to 10.94 Rappen.[^5] According to ElCom, the steep rise in wholesale prices that followed the start of the Iran war in March 2026 barely shows up in the 2027 tariffs and may only be felt in the years after.[^5]
+In Switzerland, tariffs are set once a year. The regulator ElCom says a typical household consuming 4,500 kilowatt hours will pay a median of 26.5 Rappen per kilowatt hour in 2027, which is 1.2 Rappen less than in 2026. That works out to a fall of about 4 percent, or 1,194 francs a year. The energy part of the tariff drops from 12.11 to 11.35 Rappen, but the grid tariff goes up from 10.73 to 10.94 Rappen.[^5] According to ElCom, the steep rise in wholesale prices that the war has caused since March 2026 barely shows up in the 2027 tariffs and may only be felt in the years after.[^5]
 
 ## Why prices could rise again
 
@@ -101,4 +101,4 @@ Cheap generation does not by itself produce cheap bills. Grids, taxes and the ab
 
 ---
 
-**Sources:** [IEA: Electricity 2026, prices chapter](https://www.iea.org/reports/electricity-2026/prices) · [Euronews on Eurostat household prices, first half of 2026 (12 Nov 2026)](https://www.euronews.com/2026/11/12/eu-household-electricity-and-gas-prices-fell-in-the-first-half-of-2026-who-pays-the-most) · [BDEW electricity price analysis, autumn 2026](https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/) · [ORF: Austrian grid fees to fall in 2027 (29 Oct 2026)](https://orf.at/stories/3446525/) · [ElCom: electricity prices 2027 (8 Sep 2026)](https://www.admin.ch/de/newnsb/1miE201yRzoA)
+**Sources:** [IEA: Electricity 2026, prices chapter](https://www.iea.org/reports/electricity-2026/prices) · [Euronews on Eurostat household prices, first half of 2026 (12 Nov 2026)](https://www.euronews.com/2026/11/12/eu-household-electricity-and-gas-prices-fell-in-the-first-half-of-2026-who-pays-the-most) · [BDEW electricity price analysis, autumn 2026](https://www.bdew.de/service/daten-und-grafiken/bdew-strompreisanalyse/) · [ORF: Austrian grid fees to fall in 2027 (29 Oct 2026)](https://orf.at/stories/3446525/) · [ElCom: electricity prices 2027 (8 Sep 2026)](https://www.admin.ch/de/newnsb/1miE201yRzoA) · [AP via KSAT: Leaders at Doha Forum voice frustration as US-Iran war drags on (5 Dec 2026)](https://www.ksat.com/news/world/2026/12/05/leaders-at-doha-forum-voice-frustration-as-us-iran-war-and-gaza-strikes-drag-on/) · [BDEW: Iran war, gas, energy prices and security of supply (14 Apr 2026)](https://www.bdew.de/energie/iran-krieg-gas-energiepreise-versorgungssicherheit/)
