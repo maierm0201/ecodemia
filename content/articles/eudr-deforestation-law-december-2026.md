@@ -5,7 +5,10 @@ title_de: "Entwaldungsfrei ab 30. Dezember: Das EU-Waldgesetz gilt endlich"
 subtitle: "Postponed twice, the EU Deforestation Regulation will apply to large companies from the end of the year. What it demands, which parts were simplified, and what it means for coffee, chocolate and furniture."
 subtitle_de: "Zweimal wurde sie verschoben, zum Jahresende gilt die EU-Entwaldungsverordnung nun für große Unternehmen. Was sie fordert, wo sie vereinfacht wurde und was das für Kaffee, Schokolade und Möbel bedeutet."
 date: 2026-11-18
-checked: 2026-11-25
+checked: 2026-12-08
+updated: 2026-12-08
+update_note: "Updated the section on changes since 2023: cattle hides, skins and leather are now formally out of scope under Delegated Regulation (EU) 2026/2102, which also brings soluble coffee and some palm-oil derivatives in from 30 December 2027 (8 December)."
+update_note_de: "Abschnitt zu den Änderungen seit 2023 aktualisiert: Häute, Felle und Leder von Rindern fallen nach der Delegierten Verordnung (EU) 2026/2102 nun endgültig heraus; löslicher Kaffee und bestimmte Palmöl-Derivate kommen ab 30. Dezember 2027 hinzu (8. Dezember)."
 key_facts: |
   - Starting 30 December 2026, large and medium companies may sell cattle, cocoa, coffee, palm oil, rubber, soy and wood products only if they are deforestation-free since 2020
   - For micro and small companies, the date is 30 June 2027
@@ -50,7 +53,7 @@ body_de: |
   - **Mehr Zeit für Kleine:** Kleinst- und Kleinunternehmen müssen die Pflichten erst ab dem **30. Juni 2027** erfüllen, es sei denn, sie unterlagen schon der alten EU-Holzhandelsverordnung.[^2]
   - **Gedrucktes raus:** Für Bücher, Zeitungen und andere Druckerzeugnisse gilt die Verordnung nicht mehr.[^2]
 
-  Ihren Überprüfungsbericht legte die Kommission im Mai 2026 vor. Das Ergebnis: Damit Rechtssicherheit herrscht, wird **der Gesetzestext nicht weiter geändert**. Nachgeschärft werden soll der Rahmen stattdessen über den Entwurf eines delegierten Rechtsakts und neue Leitlinien. **Leder** soll demnach ebenso wie runderneuerte Reifen und Muster herausfallen, löslicher Kaffee und bestimmte Palmöl-Derivate wie Seife kommen dafür neu dazu.[^1]
+  Ihren Überprüfungsbericht legte die Kommission im Mai 2026 vor. Das Ergebnis: Damit Rechtssicherheit herrscht, wird **der Gesetzestext nicht weiter geändert**. Nachgeschärft werden soll der Rahmen stattdessen über einen delegierten Rechtsakt und neue Leitlinien.[^1] Diesen Rechtsakt hat die Kommission am 13. Juli 2026 erlassen. Die Prüffrist von Parlament und Rat lief am 14. September ohne Einwände ab,[^7] am 17. September erschien er als Delegierte Verordnung (EU) 2026/2102 im Amtsblatt.[^6] Damit fallen **Häute, Felle und Leder von Rindern** heraus, ebenso Warenmuster. Bei runderneuerten Reifen gilt die Verordnung nur noch für die neue Lauffläche, neue Reifen bleiben erfasst. Löslicher Kaffee und bestimmte Palmöl-Derivate wie Seife kommen neu dazu, allerdings erst ab dem 30. Dezember 2027.[^6]
 
   ## Was kostet das, was bringt es?
 
@@ -60,7 +63,7 @@ body_de: |
 
   ## Die Kritik
 
-  Aus Sicht von Umweltverbänden verwässern die Vereinfachungen das Gesetz. Dass Leder herausfällt, trifft zum Beispiel ausgerechnet die Rinderhaltung, die im Amazonas am stärksten zur Entwaldung beiträgt. Wirtschaftsverbände und Erzeugerländer beklagen dagegen die Bürokratie und warnen, dass Kleinbauern ohne Geodaten den Zugang zum EU-Markt verlieren könnten.
+  Aus Sicht von Umweltverbänden verwässern die Vereinfachungen das Gesetz. Dass Leder herausfällt, trifft zum Beispiel ausgerechnet die Rinderhaltung, die im Amazonas am stärksten zur Entwaldung beiträgt. Laut Kommission sollen Häute, Felle und Leder bei der allgemeinen Überprüfung der Verordnung 2030 erneut geprüft werden.[^6] Wirtschaftsverbände und Erzeugerländer beklagen dagegen die Bürokratie und warnen, dass Kleinbauern ohne Geodaten den Zugang zum EU-Markt verlieren könnten.
 
   Brasilien zeigt, dass es auch ohne erneute Verschiebung gehen kann: Nach Angaben der Regierung ist die Entwaldung im Amazonas so niedrig wie nie seit Beginn der Messungen 1988.[^4] Zugleich hat die Zahl der Brände mit der El-Niño-Dürre seit September wieder stark zugenommen.[^4] Das macht deutlich, warum ein Stichtag den Wald allein nicht schützen kann.
 
@@ -71,7 +74,7 @@ body_de: |
 
   ---
 
-  **Quellen:** [EU-Kommission: Bericht zur EUDR-Überprüfung, COM(2026) 191 (Mai 2026)](https://environment.ec.europa.eu/document/download/a3c5c3a0-232e-43c4-b0b8-1eecb1df45c7_en?filename=Report+from+the+Commission+to+the+Council+and+Parliament+on+the+EUDR.pdf) · [EY: EUDR auf 30. Dezember 2026 verschoben](https://taxnews.ey.com/news/2026-0237-eu-deforestation-regulation-application-postponed-to-30-december-2026) · [Verordnung (EU) 2023/1115 auf EUR-Lex](https://eur-lex.europa.eu/eli/reg/2023/1115/oj) · [Euronews: Amazonas-Entwaldung auf Rekordtief](https://www.euronews.com/2026/10/19/amazon-deforestation-hits-record-low-in-brazil-but-el-nino-and-a-tight-election-threaten-t) · [VinciWorks: Was 2026 feststeht](https://vinciworks.com/blog/eudr-delayed-again-what-changed-what-is-now-fixed-and-what-businesses-should-do-in-2026/)
+  **Quellen:** [EU-Kommission: Bericht zur EUDR-Überprüfung, COM(2026) 191 (Mai 2026)](https://environment.ec.europa.eu/document/download/a3c5c3a0-232e-43c4-b0b8-1eecb1df45c7_en?filename=Report+from+the+Commission+to+the+Council+and+Parliament+on+the+EUDR.pdf) · [EY: EUDR auf 30. Dezember 2026 verschoben](https://taxnews.ey.com/news/2026-0237-eu-deforestation-regulation-application-postponed-to-30-december-2026) · [Verordnung (EU) 2023/1115 auf EUR-Lex](https://eur-lex.europa.eu/eli/reg/2023/1115/oj) · [Euronews: Amazonas-Entwaldung auf Rekordtief](https://www.euronews.com/2026/10/19/amazon-deforestation-hits-record-low-in-brazil-but-el-nino-and-a-tight-election-threaten-t) · [VinciWorks: Was 2026 feststeht](https://vinciworks.com/blog/eudr-delayed-again-what-changed-what-is-now-fixed-and-what-businesses-should-do-in-2026/) · [Delegierte Verordnung (EU) 2026/2102 auf EUR-Lex](https://eur-lex.europa.eu/eli/reg_del/2026/2102/oj/deu) · [Mongabay: Leder von den EU-Entwaldungsregeln ausgenommen (September 2026)](https://news.mongabay.com/2026/09/now-exempt-from-eu-deforestation-rules-leather-industry-moves-to-repair-reputation/)
 ---
 Few places import as many goods linked to deforestation as the European Union. The EU Deforestation Regulation (EUDR, Regulation (EU) 2023/1115) is designed to put a stop to that. Adopted in 2023, it then had its start pushed back twice. The date is now settled: **from 30 December 2026**, large and medium-sized companies have to meet its obligations.[^2]
 
@@ -96,7 +99,7 @@ The rules were considerably relaxed by the December 2025 reform (Regulation (EU)
 - **More time for small firms:** The obligations apply to micro and small enterprises only from **30 June 2027**, except for those already covered by the old EU Timber Regulation.[^2]
 - **Print is out:** The regulation no longer covers books, newspapers or other printed products.[^2]
 
-The Commission presented its review report in May 2026. It concluded that, for the sake of legal certainty, **the legal text will not be amended again**. The framework is to be fine-tuned through a draft delegated act and new guidance instead. Under these, **leather** would drop out of scope, as would retreaded tyres and samples, while soluble coffee and some palm-oil derivatives such as soap would be brought in.[^1]
+The Commission presented its review report in May 2026. It concluded that, for the sake of legal certainty, **the legal text will not be amended again**. The framework is to be fine-tuned through a delegated act and new guidance instead.[^1] The Commission adopted that act on 13 July 2026. The scrutiny period for Parliament and Council ended on 14 September without objections,[^7] and the act was published in the Official Journal on 17 September as Delegated Regulation (EU) 2026/2102.[^6] It takes cattle **hides, skins and leather** out of scope, along with product samples. For retreaded tyres, only the new rubber tread is still covered; new tyres remain in scope. Soluble coffee and some palm-oil derivatives such as soap are brought in, but only from 30 December 2027.[^6]
 
 ## What Does It Cost, and What Does It Deliver?
 
@@ -106,7 +109,7 @@ At the heart of the system is the risk rating of countries of origin. A list sor
 
 ## The Criticism
 
-To environmental groups, the simplifications dilute the law. Taking leather out, for instance, touches cattle ranching, which does more than anything else to drive deforestation in the Amazon. Business associations and producer countries, for their part, object to the paperwork and warn that smallholders lacking geolocation data could be shut out of the EU market.
+To environmental groups, the simplifications dilute the law. Taking leather out, for instance, touches cattle ranching, which does more than anything else to drive deforestation in the Amazon. The Commission says it will look at hides, skins and leather again in the general review of the regulation in 2030.[^6] Business associations and producer countries, for their part, object to the paperwork and warn that smallholders lacking geolocation data could be shut out of the EU market.
 
 Brazil is evidence that things can move without a further delay. The government says deforestation in the Amazon is at its lowest since records began in 1988.[^4] Yet since September, fires have surged again with the El Niño drought,[^4] which shows why a cut-off date cannot protect the forest on its own.
 
@@ -117,4 +120,4 @@ The deadlines set by the December 2025 reform are regarded as fixed.[^5] Shopper
 
 ---
 
-**Sources:** [European Commission: EUDR review report, COM(2026) 191 (May 2026)](https://environment.ec.europa.eu/document/download/a3c5c3a0-232e-43c4-b0b8-1eecb1df45c7_en?filename=Report+from+the+Commission+to+the+Council+and+Parliament+on+the+EUDR.pdf) · [EY: EUDR postponed to 30 December 2026](https://taxnews.ey.com/news/2026-0237-eu-deforestation-regulation-application-postponed-to-30-december-2026) · [Regulation (EU) 2023/1115 on EUR-Lex](https://eur-lex.europa.eu/eli/reg/2023/1115/oj) · [Euronews: Amazon deforestation at a record low](https://www.euronews.com/2026/10/19/amazon-deforestation-hits-record-low-in-brazil-but-el-nino-and-a-tight-election-threaten-t) · [VinciWorks: what is now fixed for 2026](https://vinciworks.com/blog/eudr-delayed-again-what-changed-what-is-now-fixed-and-what-businesses-should-do-in-2026/)
+**Sources:** [European Commission: EUDR review report, COM(2026) 191 (May 2026)](https://environment.ec.europa.eu/document/download/a3c5c3a0-232e-43c4-b0b8-1eecb1df45c7_en?filename=Report+from+the+Commission+to+the+Council+and+Parliament+on+the+EUDR.pdf) · [EY: EUDR postponed to 30 December 2026](https://taxnews.ey.com/news/2026-0237-eu-deforestation-regulation-application-postponed-to-30-december-2026) · [Regulation (EU) 2023/1115 on EUR-Lex](https://eur-lex.europa.eu/eli/reg/2023/1115/oj) · [Euronews: Amazon deforestation at a record low](https://www.euronews.com/2026/10/19/amazon-deforestation-hits-record-low-in-brazil-but-el-nino-and-a-tight-election-threaten-t) · [VinciWorks: what is now fixed for 2026](https://vinciworks.com/blog/eudr-delayed-again-what-changed-what-is-now-fixed-and-what-businesses-should-do-in-2026/) · [Delegated Regulation (EU) 2026/2102 on EUR-Lex](https://eur-lex.europa.eu/eli/reg_del/2026/2102/oj/eng) · [Mongabay: leather now exempt from EU deforestation rules (September 2026)](https://news.mongabay.com/2026/09/now-exempt-from-eu-deforestation-rules-leather-industry-moves-to-repair-reputation/)
