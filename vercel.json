@@ -69,6 +69,15 @@
       ]
     },
     {
+      "source": "/assets/mail/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, noimageindex"
+        }
+      ]
+    },
+    {
       "source": "/content/(.*)",
       "headers": [
         {

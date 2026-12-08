@@ -45,6 +45,7 @@ const PUBLIC = [
   'assets/brand',
   'assets/fonts',
   'assets/images',
+  'assets/mail', // thumbnails for the Brevo welcome email; kept out of search (robots.txt, vercel.json)
   'content/articles',
   'content/articles.json',
   '404.html',
@@ -428,7 +429,7 @@ for (const a of articles) {
 
 // robots.txt
 fs.writeFileSync(path.join(DIST, 'robots.txt'),
-  'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n\nSitemap: ' + SITE + '/sitemap.xml\n');
+  'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /assets/mail/\n\nSitemap: ' + SITE + '/sitemap.xml\n');
 
 // sitemap.xml — every page in both languages, each listing its alternates
 const pairs = [
