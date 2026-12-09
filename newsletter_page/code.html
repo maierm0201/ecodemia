@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ecodemia Newsletter</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/brand/favicon/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/brand/favicon/favicon-16x16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/assets/brand/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Ecodemia (English)" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Ecodemia (Deutsch)" href="/feed-de.xml">
+<meta name="theme-color" content="#0b3d2b">
+<meta name="description" content="The most important environmental news by email, free of charge.">
+<link rel="stylesheet" href="/css/ecodemia.css">
+</head>
+<!-- Newsletter sign-up page, made to be shared (not linked in the menus).
+     The form is the same one as in the footer: js/ecodemia.js renders it into
+     [data-nl-form] and posts to api/subscribe.js. The language of the page decides
+     the list. Links with hreflang point to the other language on purpose. -->
+<body data-page="newsletter">
+<div id="site-header"></div>
+
+<main class="wrap">
+  <header class="page-head">
+    <span class="label">Newsletter</span>
+    <h1 data-en="The most important environmental news by email" data-de="Die wichtigsten Umwelt&shy;nachrichten per E-Mail">The most important environmental news by email</h1>
+    <p class="stand support-lede" data-en="Free of charge. Independent reporting on climate, nature and the energy transition in Europe, with a particular eye on Germany, Austria and Switzerland." data-de="Kostenlos. Unabhängige Berichterstattung über Klima, Natur und Energiewende in Europa, mit besonderem Blick auf Deutschland, Österreich und die Schweiz.">Free of charge. Independent reporting on climate, nature and the energy transition in Europe, with a particular eye on Germany, Austria and Switzerland.</p>
+  </header>
+
+  <div class="support-box nl-box">
+    <div data-nl-form></div>
+    <div data-lang-block="en">
+      <p class="support-note">You are signing up for the English newsletter. <a hreflang="de" lang="de" href="/de/newsletter">Lieber auf Deutsch? Zum deutschen Newsletter</a></p>
+    </div>
+    <div data-lang-block="de" hidden>
+      <p class="support-note">Sie melden sich für den deutschen Newsletter an. <a hreflang="en" lang="en" href="/newsletter">Prefer English? Go to the English newsletter</a></p>
+    </div>
+  </div>
+
+  <div class="page-body prose nl-info">
+    <div data-lang-block="en">
+      <h2>What you get</h2>
+      <ul>
+        <li>The most important environmental news, by email and free of charge.</li>
+        <li>Sourced reporting: every article lists the sources it is based on, so you can check each claim yourself.</li>
+        <li><a href="/deep-dives">Deep Dives</a>: long, fully sourced pieces on the systems behind the news, like the one on glyphosate, seeds and science.</li>
+        <li>In English or German: the language of the page you sign up on decides which newsletter you get.</li>
+      </ul>
+      <h2>How it works</h2>
+      <ol>
+        <li>Enter your email address and click Subscribe.</li>
+        <li>We send you an email with a confirmation link. Only when you click it are you added to the list. Nothing there? Check your spam folder.</li>
+        <li>Unsubscribe any time with the link at the end of every email.</li>
+      </ol>
+      <p class="support-note">The emails are sent by Brevo GmbH in Berlin on our behalf. Opens and clicks are only counted anonymously. More in our <a href="/privacy#newsletter">privacy policy</a>.</p>
+    </div>
+    <div data-lang-block="de" hidden>
+      <h2>Was Sie bekommen</h2>
+      <ul>
+        <li>Die wichtigsten Umweltnachrichten, per E-Mail und kostenlos.</li>
+        <li>Belegte Berichte: Jeder Artikel nennt die Quellen, auf denen er beruht, damit Sie jede Aussage selbst prüfen können.</li>
+        <li><a href="/deep-dives">Deep Dives</a>: ausführliche, vollständig belegte Beiträge über die Systeme hinter den Nachrichten, etwa zu Glyphosat, Saatgut und Forschung.</li>
+        <li>Auf Deutsch oder Englisch: Die Sprache der Seite, auf der Sie sich anmelden, bestimmt, welchen Newsletter Sie erhalten.</li>
+      </ul>
+      <h2>So funktioniert es</h2>
+      <ol>
+        <li>E-Mail-Adresse eingeben und auf „Anmelden“ klicken.</li>
+        <li>Sie erhalten eine E-Mail mit einem Bestätigungslink. Erst mit dem Klick darauf werden Sie in die Liste aufgenommen. Nichts angekommen? Sehen Sie im Spam-Ordner nach.</li>
+        <li>Abmelden können Sie sich jederzeit über den Link am Ende jeder E-Mail.</li>
+      </ol>
+      <p class="support-note">Den Versand übernimmt in unserem Auftrag die Brevo GmbH in Berlin. Öffnungen und Klicks werden nur anonym gezählt. Mehr dazu in unserer <a href="/privacy#newsletter">Datenschutzerklärung</a>.</p>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/js/routes.js"></script>
+<script src="/js/ecodemia.js"></script>
+<script>
+(function () {
+  var isDE = window.Eco.isDE;
+  document.querySelectorAll('[data-lang-block]').forEach(function (el) { el.hidden = el.getAttribute('data-lang-block') !== (isDE ? 'de' : 'en'); });
+  document.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute(isDE ? 'data-de' : 'data-en'); });
+}());
+</script>
+</body>
+</html>

@@ -217,13 +217,7 @@
         '<div><a class="logo" href="' + href('home') + '">eco<b>demia</b></a><p>' + esc(t('tagline')) + '</p>' +
           '<ul class="footer-social" aria-label="' + esc(t('follow')) + '">' + SOCIAL.map(s =>
             '<li><a href="' + s.url + '" target="_blank" rel="me noopener" aria-label="' + esc(t('onNet') + ' ' + s.name) + '" title="' + s.name + '">' + s.svg + '</a></li>').join('') + '</ul>' +
-          '<form class="nl" id="nl-form" novalidate><label class="label" for="nl-email">' + esc(t('nlHead')) + '</label>' +
-          '<p class="nl-text">' + esc(t('nlText')) + '</p>' +
-          '<div class="nl-row"><input type="email" id="nl-email" autocomplete="email" required placeholder="' + esc(t('nlEmail')) + '" aria-label="' + esc(t('nlEmail')) + '">' +
-          '<button type="submit">' + esc(t('nlGo')) + '</button></div>' +
-          '<input type="text" name="website" class="withdraw-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
-          '<p class="nl-note">' + esc(t('nlPrivacy')) + ' <a href="' + href('privacy') + '#newsletter">' + esc(t('privacy')) + '</a></p>' +
-          '<p class="nl-msg" role="status" hidden></p></form></div>' +
+          nlFormHTML('nl') + '</div>' +
         '<div><span class="label">' + esc(t('sections')) + '</span><ul>' +
           SECTIONS.map(s => li(href(s), t(s))).join('') + li(href('live'), t('live')) + li(href('deepdives'), t('deepdives')) +
         '</ul></div>' +
@@ -235,13 +229,31 @@
       '</div><div class="footer-base"><div class="wrap"><span>© 2026 Ecodemia</span><ul class="footer-legal">' +
         li(href('imprint'), t('imprint')) + li(href('privacy'), t('privacy')) + li(href('terms'), t('terms')) +
       '</ul>' + langToggle() + '</div></div></footer>';
-    newsletterForm();
+  }
+
+  // ─── Newsletter ────────────────────────────────────────────────────────────
+  // One sign-up form, used in the footer and on the newsletter page (/newsletter).
+  // A page asks for the bigger version with <div data-nl-form></div>; its heading
+  // already says what it is. The id prefix keeps ids unique.
+  function nlFormHTML(id, page) {
+    return '<form class="nl' + (page ? ' nl-page' : '') + '" id="' + id + '-form" novalidate>' +
+      (page ? '<label class="visually-hidden" for="' + id + '-email">' + esc(t('nlEmail')) + '</label>'
+        : '<label class="label" for="' + id + '-email">' + esc(t('nlHead')) + '</label><p class="nl-text">' + esc(t('nlText')) + '</p>') +
+      '<div class="nl-row"><input type="email" id="' + id + '-email" autocomplete="email" required placeholder="' + esc(t('nlEmail')) + '"' +
+        (page ? '' : ' aria-label="' + esc(t('nlEmail')) + '"') + '>' +
+      '<button type="submit">' + esc(t('nlGo')) + '</button></div>' +
+      '<input type="text" name="website" class="withdraw-hp" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<p class="nl-note">' + esc(t('nlPrivacy')) + ' <a href="' + href('privacy') + '#newsletter">' + esc(t('privacy')) + '</a></p>' +
+      '<p class="nl-msg" role="status" hidden></p></form>';
+  }
+  function renderNewsletter() {
+    document.querySelectorAll('[data-nl-form]').forEach((host, i) => { host.outerHTML = nlFormHTML('nlp' + (i || ''), true); });
+    document.querySelectorAll('form.nl').forEach(newsletterForm);
   }
 
   // Newsletter sign-up (api/subscribe.js); Brevo sends a confirmation email
-  function newsletterForm() {
-    const form = document.getElementById('nl-form');
-    const input = form.querySelector('#nl-email'), btn = form.querySelector('button'), msg = form.querySelector('.nl-msg');
+  function newsletterForm(form) {
+    const input = form.querySelector('input[type="email"]'), btn = form.querySelector('button'), msg = form.querySelector('.nl-msg');
     const say = text => { msg.textContent = text; msg.hidden = false; };
     form.addEventListener('submit', e => {
       e.preventDefault();
@@ -270,6 +282,7 @@
     renderHeader();
     renderDrawer();
     renderFooter();
+    renderNewsletter();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

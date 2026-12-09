@@ -137,6 +137,13 @@ const PAGES = {
     desc: { en: 'Withdraw online from your support contract with Ecodemia within 14 days, without giving a reason. You receive a confirmation of receipt by email at once.',
             de: 'Widerrufen Sie Ihre Unterstützung von Ecodemia innerhalb von 14 Tagen online und ohne Angabe von Gründen. Die Bestätigung kommt sofort per E-Mail.' },
   },
+  newsletter: {
+    tpl: 'newsletter_page/code.html',
+    title: { en: 'Ecodemia Newsletter: Environmental News by Email', de: 'Ecodemia-Newsletter: Umweltnachrichten per E-Mail' },
+    ogTitle: { en: 'The Ecodemia newsletter', de: 'Der Ecodemia-Newsletter' },
+    desc: { en: 'Sign up for the Ecodemia newsletter: the most important environmental news by email, free of charge. Every article lists its sources. Unsubscribe any time.',
+            de: 'Der Ecodemia-Newsletter: die wichtigsten Umweltnachrichten per E-Mail, kostenlos, auf Deutsch. Jeder Artikel nennt seine Quellen. Jederzeit abbestellbar.' },
+  },
   subscribed: {
     tpl: 'subscribed_page/code.html', noindex: true,
     title: { en: 'Subscription Confirmed | Ecodemia', de: 'Anmeldung bestätigt | Ecodemia' },
@@ -243,7 +250,8 @@ function localizeBody(html, lang) {
   html = html.replace(new RegExp('(<div data-lang-block="' + lang + '")\\s+hidden'), '$1');
   html = html.replace(/(<(\w+)\b[^>]*?\sdata-en="([^"]*)"[^>]*?\sdata-de="([^"]*)"[^>]*>)[^<]*(<\/\2>)/g,
     (m, open, tag, en, de, close) => open + (lang === 'de' ? de : en) + close);
-  if (lang === 'de') html = html.replace(/(<a\b[^>]*\shref=")(\/[^"]*)"/g, (m, a, h) => a + R.localize(h, 'de') + '"');
+  // Links marked with hreflang point to the other language on purpose and are kept
+  if (lang === 'de') html = html.replace(/(<a\b[^>]*\shref=")(\/[^"]*)"/g, (m, a, h) => /\shreflang="/.test(a) ? m : a + R.localize(h, 'de') + '"');
   return html;
 }
 

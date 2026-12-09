@@ -26,6 +26,8 @@
     terms:    { en: '/terms',    de: '/de/nutzungsbedingungen' },
     service:  { en: '/customer-support', de: '/de/kundenservice' },
     withdraw: { en: '/withdraw', de: '/de/vertrag-widerrufen' },
+    // Newsletter sign-up page to share (not linked in the menus)
+    newsletter: { en: '/newsletter', de: '/de/newsletter' },
     subscribed: { en: '/newsletter/confirmed', de: '/de/newsletter/bestaetigt' },
     thanks:   { en: '/support/thanks', de: '/de/unterstuetzen/danke' },
   };
