@@ -568,3 +568,6 @@ a:hover .photo img { transform: scale(1.03); }
 /* One form per page is enough: the page's own replaces the footer's */
 [data-page="newsletter"] .site-footer .nl { display: none; }
 @media (max-width: 480px) { .nl-page .nl-row { flex-direction: column; } }
+/* Whole words only in the headline; a bit smaller on phones so "Umweltnachrichten" fits */
+[data-page="newsletter"] .page-head h1 { hyphens: manual; overflow-wrap: normal; text-wrap: balance; font-size: clamp(30px, 5.5vw, 64px); }
+@media (max-width: 400px) { [data-page="newsletter"] .page-head h1 { font-size: 8vw; } }
