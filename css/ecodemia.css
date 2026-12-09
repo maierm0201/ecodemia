@@ -548,3 +548,23 @@ a:hover .photo img { transform: scale(1.03); }
 .dd-page { --cat: var(--forest); }
 .dd-page .sec-head { grid-template-columns: minmax(0, 1fr); }
 .dd-page .sec-lead .kicker, .dd-page .list-item .kicker { display: block; margin-bottom: 8px; }
+
+/* ── Newsletter page (/newsletter): the footer form, bigger and on a light box ── */
+.nl-box { gap: 14px; }
+.nl.nl-page { margin-top: 0; max-width: none; display: grid; gap: 10px; }
+.nl-page .nl-row { margin-top: 0; }
+.nl-page .nl-row input { padding: 14px 16px; border-color: var(--rule-strong); background: var(--paper); font-size: 17px; }
+.nl-page .nl-row button { padding: 14px 22px; background: var(--forest); color: #ffffff; font: 700 17px/1.2 var(--f-head); }
+.nl-page .nl-row button:hover { background: var(--forest-deep); }
+.nl-page .nl-row input:focus-visible, .nl-page .nl-row button:focus-visible { outline-color: var(--forest); }
+.nl-page .nl-note { font: 400 15px/1.4 var(--f-head); color: var(--sub); }
+.nl-page .nl-note a, .nl-box .support-note a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+.nl-page .nl-msg { font: 600 17px/1.45 var(--f-head); color: var(--forest-deep); background: var(--mint-soft); border-left: 4px solid var(--forest); padding: 12px 14px; border-radius: 4px; }
+.nl-info { font-size: 18px; }
+.nl-info h2 { font-size: 24px; margin-top: 1.4em; }
+.nl-info h2:first-child { margin-top: 0; }
+.nl-info ul, .nl-info ol { margin: .6em 0 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.nl-info .support-note { margin-top: 1.4em; }
+/* One form per page is enough: the page's own replaces the footer's */
+[data-page="newsletter"] .site-footer .nl { display: none; }
+@media (max-width: 480px) { .nl-page .nl-row { flex-direction: column; } }
