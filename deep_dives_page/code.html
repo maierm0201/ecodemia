@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ecodemia</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/brand/favicon/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/brand/favicon/favicon-16x16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="/assets/brand/favicon/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Ecodemia (English)" href="/feed.xml">
+<link rel="alternate" type="application/rss+xml" title="Ecodemia (Deutsch)" href="/feed-de.xml">
+<meta name="theme-color" content="#0b3d2b">
+<meta name="description" content="Independent, bilingual environmental reporting. Every article lists its sources.">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-normal-400-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/ecodemia.css">
+</head>
+<!-- Deep Dives: every article with `format: deep-dive`, whatever its section.
+     A format page, not a section: it is not in the header nav and not on the home page.
+     Prerendered by scripts/prerender.js (deepDives); keep the two in step. -->
+<body data-page="deepdives">
+<div id="site-header"></div>
+
+<main class="wrap dd-page" id="sec-main">
+  <header class="sec-head">
+    <div>
+      <h1><i></i><span id="sec-title">Deep Dives</span></h1>
+      <p id="sec-desc" class="stand" data-en="Long, fully sourced pieces on the systems behind the environmental news. Each one also belongs to its section." data-de="Ausführliche, vollständig belegte Beiträge über die Systeme hinter den Umweltnachrichten. Jeder davon gehört auch zu seiner Rubrik.">Long, fully sourced pieces on the systems behind the environmental news. Each one also belongs to its section.</p>
+      <p id="sec-count" class="meta count"></p>
+    </div>
+  </header>
+
+  <div class="sec-body">
+    <div>
+      <div id="sec-lead"></div>
+      <div id="sec-list"></div>
+      <div id="sec-empty" class="empty" hidden>
+        <h2 data-en="No deep dives yet." data-de="Noch keine Deep Dives.">No deep dives yet.</h2>
+        <a href="/" data-en="Browse all articles →" data-de="Alle Artikel ansehen →">Browse all articles →</a>
+      </div>
+    </div>
+    <aside class="side-box" id="side" hidden>
+      <span class="label" data-en="More from Ecodemia" data-de="Mehr von Ecodemia">More from Ecodemia</span>
+      <div id="side-list"></div>
+    </aside>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="/js/routes.js"></script>
+<script src="/js/ecodemia.js"></script>
+<script>
+(function () {
+  'use strict';
+  var E = window.Eco, isDE = E.isDE, esc = E.esc;
+
+  function photo(a, eager) {
+    return '<div class="photo">' + (a.cover_image ? '<img src="' + esc(a.cover_image) + '" alt=""' + (eager ? '' : ' loading="lazy"') + '>' : '') + '</div>';
+  }
+
+  E.articles().then(function (all) {
+    var list = all.filter(function (a) { return a.format === 'deep-dive'; });
+    var n = list.length;
+    document.getElementById('sec-count').textContent = isDE
+      ? (n === 1 ? '1 Artikel' : n + ' Artikel')
+      : (n === 1 ? '1 article' : n + ' articles');
+    if (!n) { document.getElementById('sec-empty').hidden = false; return; }
+
+    // Each item carries its section kicker instead of the (redundant) Deep Dive badge
+    var a = list[0];
+    document.getElementById('sec-lead').innerHTML =
+      '<a class="sec-lead" href="' + E.articleUrl(a) + '">' + photo(a, true) +
+        '<div class="txt">' + E.kickerHTML(a) + '<h2 class="hl">' + esc(E.loc(a, 'title')) + '</h2>' +
+        '<p class="stand">' + esc(E.loc(a, 'excerpt')) + '</p>' + E.metaHTML(a, { format: false }) + '</div></a>';
+    document.getElementById('sec-list').innerHTML = list.slice(1).map(function (x) {
+      return '<a class="list-item" href="' + E.articleUrl(x) + '"><div class="txt">' + E.kickerHTML(x) +
+        '<h2 class="hl">' + esc(E.loc(x, 'title')) + '</h2>' +
+        '<p class="stand">' + esc(E.loc(x, 'excerpt')) + '</p>' + E.metaHTML(x, { format: false }) + '</div>' + photo(x) + '</a>';
+    }).join('');
+
+    var others = all.filter(function (x) { return x.format !== 'deep-dive'; }).slice(0, 5);
+    if (others.length) {
+      document.getElementById('side-list').innerHTML = others.map(function (x) {
+        return '<a class="side-item" href="' + E.articleUrl(x) + '">' + E.kickerHTML(x) + '<h3 class="hl">' + esc(E.loc(x, 'title')) + '</h3></a>';
+      }).join('');
+      document.getElementById('side').hidden = false;
+    }
+  }).catch(function () {
+    if (!document.getElementById('sec-lead').innerHTML) document.getElementById('sec-empty').hidden = false;
+  });
+}());
+</script>
+</body>
+</html>

@@ -16,6 +16,8 @@
     tech:     { en: '/tech',     de: '/de/technologie' },
     policy:   { en: '/policy',   de: '/de/politik' },
     live:     { en: '/live',     de: '/de/aktuell' },
+    // Format page (not a section): articles with `format: deep-dive`
+    deepdives: { en: '/deep-dives', de: '/de/deep-dives' },
     about:    { en: '/about',    de: '/de/ueber-uns' },
     vision:   { en: '/vision',   de: '/de/vision' },
     imprint:  { en: '/imprint',  de: '/de/impressum' },
