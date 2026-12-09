@@ -140,6 +140,7 @@
     var kicker = document.getElementById('art-kicker');
     kicker.dataset.cat = cat;
     kicker.textContent = E.t(cat);
+    if ((d.format || '').toLowerCase() === 'deep-dive') kicker.insertAdjacentHTML('beforeend', ' · <a href="' + E.href('deepdives') + '">' + esc(E.t('deepDive')) + '</a>');
     document.getElementById('art-title').textContent = title;
     if (stand) { var s = document.getElementById('art-stand'); s.textContent = stand; s.hidden = false; }
 

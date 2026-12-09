@@ -151,6 +151,13 @@ const PAGES = {
     desc: { en: 'Thank you for supporting Ecodemia. Your receipt and invoice arrive by email; monthly support can be changed or cancelled at any time.',
             de: 'Danke für Ihre Unterstützung von Ecodemia. Beleg und Rechnung kommen per E-Mail; monatliche Unterstützung jederzeit änderbar oder kündbar.' },
   },
+  deepdives: {
+    tpl: 'deep_dives_page/code.html',
+    title: { en: 'Deep Dives: Long Reads on Climate and Nature | Ecodemia', de: 'Deep Dives: Hintergründe zu Klima und Umwelt | Ecodemia' },
+    ogTitle: { en: 'Deep Dives', de: 'Deep Dives' },
+    desc: { en: 'Deep Dives from Ecodemia: long, fully sourced reads that explain the systems behind environmental news, starting with glyphosate, GM seeds and science.',
+            de: 'Deep Dives von Ecodemia: ausführliche, vollständig belegte Analysen der Systeme hinter den Umweltnachrichten, zuerst zu Glyphosat, Saatgut und Forschung.' },
+  },
   climate: {
     title: { en: 'Climate News and Science for Europe | Ecodemia', de: 'Klimawandel: Nachrichten und Analysen | Ecodemia' },
     desc: { en: 'Climate change news and analysis: climate science, extreme weather, El Niño, heat in cities and what a warming world means for Europe. With all sources.',
@@ -353,10 +360,10 @@ for (const key of Object.keys(PAGES)) {
     checkSeo(where, 'title', p.title[lang], 'title');
     checkSeo(where, 'description', p.desc[lang], 'desc');
     const ld = orgNodes();
-    if (p.section) {
+    if (p.section || key === 'deepdives') {
       ld.push({ '@type': 'CollectionPage', '@id': abs(where) + '#page', url: abs(where), name: brandless(p.title[lang]),
         description: p.desc[lang], inLanguage: lang, isPartOf: { '@id': WEBSITE_ID } },
-        breadcrumb([homeCrumb(lang), { name: SECTION_NAMES[key][lang], url: where }]));
+        breadcrumb([homeCrumb(lang), { name: p.section ? SECTION_NAMES[key][lang] : 'Deep Dives', url: where }]));
     } else if (key !== 'home') {
       ld.push({ '@type': key === 'about' ? 'AboutPage' : 'WebPage', '@id': abs(where) + '#page', url: abs(where),
         name: brandless(p.title[lang]), description: p.desc[lang], inLanguage: lang, isPartOf: { '@id': WEBSITE_ID } });
@@ -367,7 +374,8 @@ for (const key of Object.keys(PAGES)) {
       ogTitle: (p.ogTitle && p.ogTitle[lang]) || brandless(p.title[lang]),
       desc: p.desc[lang], ld, noindex: p.noindex,
       transform: key === 'home' ? h => P.home(h, articles, lang)
-        : p.section ? h => P.section(h, articles, lang, key) : null,
+        : p.section ? h => P.section(h, articles, lang, key)
+        : key === 'deepdives' ? h => P.deepDives(h, articles, lang) : null,
     });
     pageCount++;
   }
@@ -432,9 +440,11 @@ fs.writeFileSync(path.join(DIST, 'robots.txt'),
   'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /assets/mail/\n\nSitemap: ' + SITE + '/sitemap.xml\n');
 
 // sitemap.xml — every page in both languages, each listing its alternates
+const newestDeepDive = articles.filter(a => a.format === 'deep-dive')
+  .map(a => parseDate(a.updated) || parseDate(a.date)).filter(Boolean).sort((a, b) => b - a)[0] || null;
 const pairs = [
   ...Object.keys(PAGES).filter(k => !PAGES[k].noindex).map(k => ({ en: R.url(k, 'en'), de: R.url(k, 'de'),
-    lastmod: (k === 'home' || PAGES[k].section) ? newest : null })),
+    lastmod: (k === 'home' || PAGES[k].section) ? newest : k === 'deepdives' ? newestDeepDive : null })),
   ...articles.map(a => ({ en: R.articleUrl(a.slug, 'en'), de: R.articleUrl(a.slug, 'de'),
     lastmod: parseDate(a.updated) || parseDate(a.date) })),
 ];
@@ -464,6 +474,7 @@ function feed(de) {
       '      <guid isPermaLink="true">' + xml(link) + '</guid>\n' +
       (date ? '      <pubDate>' + date.toUTCString() + '</pubDate>\n' : '') +
       (a.category ? '      <category>' + xml(de && SECTION_NAMES[a.category] ? SECTION_NAMES[a.category].de : a.category) + '</category>\n' : '') +
+      (a.format === 'deep-dive' ? '      <category>Deep Dive</category>\n' : '') +
       '      <description>' + xml((de && a.excerpt_de) || a.excerpt) + '</description>\n' +
       '    </item>';
   }).join('\n');

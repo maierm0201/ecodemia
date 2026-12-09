@@ -81,6 +81,8 @@ const articles = files.map(filename => {
     subtitle_de: data.subtitle_de || '',
     date:        data.date        || '',
     category:    (data.category   || '').toLowerCase(),
+    // Format label, independent of the section: '' or 'deep-dive'
+    format:      (data.format     || '').toLowerCase(),
     cover_image: data.cover_image || '',
     excerpt:     data.excerpt     || (plain.slice(0, 200)   + (plain.length   > 200 ? '…' : '')),
     excerpt_de:  data.excerpt_de  || (plainDE.slice(0, 200) + (plainDE.length > 200 ? '…' : '')),

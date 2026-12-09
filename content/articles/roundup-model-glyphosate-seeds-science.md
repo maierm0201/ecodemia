@@ -15,6 +15,7 @@ key_facts_de: |
   - Laut US-Agrarministerium hat sich der Anteil der vier größten Unternehmen am weltweiten Saatgutmarkt mehr als verdoppelt, von 21 % (1994) auf 54 % (2009)
   - Eine Auswertung von 98 Metaanalysen ergab, dass vielfältigere Fruchtfolgen und Anbausysteme Artenvielfalt, Schädlingskontrolle und Bodenfruchtbarkeit verbessern, ohne die Erträge insgesamt zu senken
 category: living
+format: deep-dive
 cover_image: /assets/images/sprayer-boom-soybean-field-united-soybean-board.jpg
 cover_alt: "The yellow boom of a crop sprayer, its nozzles pointing down, stretches over a green soybean field under a pale sky"
 cover_alt_de: "Das gelbe Gestänge einer Feldspritze mit nach unten gerichteten Düsen ragt über ein grünes Sojafeld unter blassem Himmel"

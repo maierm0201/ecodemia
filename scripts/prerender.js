@@ -5,6 +5,7 @@
 // full page; in the browser the page scripts render the same markup again.
 //
 // Keep this in step with article_view/code.html, category_page/code.html,
+// deep_dives_page/code.html,
 // environmental_news_homepage/code.html and js/ecodemia.js.
 
 'use strict';
@@ -19,9 +20,9 @@ const ROOT = path.join(__dirname, '..');
 
 const T = {
   en: { climate: 'Climate', wildlife: 'Wildlife', energy: 'Energy', living: 'Living', tech: 'Tech', policy: 'Policy',
-        minRead: 'min read', sources: 'sources', source: 'source', checked: 'Checked', updated: 'Updated', published: 'Published', guest: 'Guest author:' },
+        deepdives: 'Deep Dives', deepDive: 'Deep Dive', minRead: 'min read', sources: 'sources', source: 'source', checked: 'Checked', updated: 'Updated', published: 'Published', guest: 'Guest author:' },
   de: { climate: 'Klima', wildlife: 'Tierwelt', energy: 'Energie', living: 'Leben', tech: 'Technologie', policy: 'Politik',
-        minRead: 'Min. Lesezeit', sources: 'Quellen', source: 'Quelle', checked: 'Geprüft', updated: 'Aktualisiert', published: 'Veröffentlicht', guest: 'Gastbeitrag:' },
+        deepdives: 'Deep Dives', deepDive: 'Deep Dive', minRead: 'Min. Lesezeit', sources: 'Quellen', source: 'Quelle', checked: 'Geprüft', updated: 'Aktualisiert', published: 'Veröffentlicht', guest: 'Gastbeitrag:' },
 };
 
 function esc(s) {
@@ -49,6 +50,7 @@ function eco(lang) {
   const metaHTML = (a, opts) => {
     opts = opts || {};
     const parts = [];
+    if (a.format === 'deep-dive' && opts.format !== false) parts.push('<span class="fmt">' + esc(t('deepDive')) + '</span>');
     if (a.updated) parts.push('<span>' + esc(t('updated')) + ' ' + esc(fmtDate(a.updated)) + '</span>');
     else parts.push('<span>' + esc(fmtDate(a.date)) + '</span>');
     if (opts.time !== false) parts.push('<span>' + esc(readTime(a)) + '</span>');
@@ -122,7 +124,9 @@ function article(html, d, body, lang, slug, all) {
     (rel.length ? '><h2>' + (isDE ? 'Weiterlesen' : 'Read next') + '</h2><div class="cards">' + rel.map(a =>
       '<a class="card" href="' + E.articleUrl(a) + '"><div class="photo">' + (a.cover_image ? '<img src="' + esc(a.cover_image) + '" alt="" loading="lazy">' : '') + '</div>' +
       E.kickerHTML(a) + '<h3 class="hl">' + esc(E.loc(a, 'title')) + '</h3>' + E.metaHTML(a) + '</a>').join('') + '</div></section>' : ' hidden></section>'));
-  set(/<span id="art-kicker" class="kicker"><\/span>/, () => '<span id="art-kicker" class="kicker" data-cat="' + esc(cat) + '">' + esc(E.t(cat)) + '</span>');
+  const fmt = (d.format || '').toLowerCase() === 'deep-dive'
+    ? ' · <a href="' + R.url('deepdives', lang) + '">' + esc(E.t('deepDive')) + '</a>' : '';
+  set(/<span id="art-kicker" class="kicker"><\/span>/, () => '<span id="art-kicker" class="kicker" data-cat="' + esc(cat) + '">' + esc(E.t(cat)) + fmt + '</span>');
   set(/<h1 id="art-title"><\/h1>/, () => '<h1 id="art-title">' + esc(title) + '</h1>');
   if (stand) set(/<p id="art-stand" class="stand" hidden><\/p>/, () => '<p id="art-stand" class="stand">' + esc(stand) + '</p>');
 
@@ -224,6 +228,32 @@ function section(html, all, lang, cat) {
   return html;
 }
 
+// ─── Deep Dives page (deep_dives_page/code.html) ─────────────────────────────
+function deepDives(html, all, lang) {
+  const E = eco(lang), isDE = E.isDE;
+  const list = all.filter(a => a.format === 'deep-dive');
+  const n = list.length;
+  const kick = a => '<span class="kicker" data-cat="' + esc(a.category) + '">' + esc(E.t(a.category)) + '</span>';
+  html = html.replace('<p id="sec-count" class="meta count"></p>', '<p id="sec-count" class="meta count">' +
+    (isDE ? (n === 1 ? '1 Artikel' : n + ' Artikel') : (n === 1 ? '1 article' : n + ' articles')) + '</p>');
+  if (n) {
+    const a = list[0];
+    html = html.replace('<div id="sec-lead"></div>', '<div id="sec-lead"><a class="sec-lead" href="' + E.articleUrl(a) + '">' + photo(E, a, true) +
+      '<div class="txt">' + kick(a) + '<h2 class="hl">' + esc(E.loc(a, 'title')) + '</h2><p class="stand">' + esc(E.loc(a, 'excerpt')) + '</p>' +
+      E.metaHTML(a, { format: false }) + '</div></a></div>')
+      .replace('<div id="sec-list"></div>', '<div id="sec-list">' + list.slice(1).map(x =>
+        '<a class="list-item" href="' + E.articleUrl(x) + '"><div class="txt">' + kick(x) + '<h2 class="hl">' + esc(E.loc(x, 'title')) + '</h2>' +
+        '<p class="stand">' + esc(E.loc(x, 'excerpt')) + '</p>' + E.metaHTML(x, { format: false }) + '</div>' + photo(E, x) + '</a>').join('') + '</div>');
+  }
+  const others = all.filter(a => a.format !== 'deep-dive').slice(0, 5);
+  if (others.length) {
+    html = html.replace('<div id="side-list"></div>', '<div id="side-list">' + others.map(x =>
+      '<a class="side-item" href="' + E.articleUrl(x) + '">' + E.kickerHTML(x) + '<h3 class="hl">' + esc(E.loc(x, 'title')) + '</h3></a>').join('') + '</div>')
+      .replace('<aside class="side-box" id="side" hidden>', '<aside class="side-box" id="side">');
+  }
+  return html;
+}
+
 // ─── Homepage ────────────────────────────────────────────────────────────────
 function home(html, all, lang) {
   const E = eco(lang), isDE = E.isDE;
@@ -253,4 +283,4 @@ function home(html, all, lang) {
   return html;
 }
 
-module.exports = { article, section, home, imageSize, esc };
+module.exports = { article, section, deepDives, home, imageSize, esc };

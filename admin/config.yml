@@ -52,6 +52,14 @@ collections:
           - { label: "Tech",     value: "tech"     }
           - { label: "Policy",   value: "policy"   }
 
+      - label: "Format"
+        name: "format"
+        widget: "select"
+        required: false
+        options:
+          - { label: "Deep Dive", value: "deep-dive" }
+        hint: "Leave empty for a standard article. Deep Dive: long, fully sourced piece. Keep the Category as its topic; Deep Dives also appear on /deep-dives and get a 'Deep Dive' label."
+
       - label: "Cover Image"
         name: "cover_image"
         widget: "image"

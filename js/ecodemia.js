@@ -33,7 +33,7 @@
   const T = {
     en: {
       climate: 'Climate', wildlife: 'Wildlife', energy: 'Energy', living: 'Living', tech: 'Tech', policy: 'Policy',
-      live: 'Live', about: 'About', home: 'Home', menu: 'Menu', close: 'Close',
+      live: 'Live', deepdives: 'Deep Dives', deepDive: 'Deep Dive', about: 'About', home: 'Home', menu: 'Menu', close: 'Close',
       tagline: 'Independent, bilingual reporting on climate, nature and the energy transition. Every article lists its sources.',
       sections: 'Sections', aboutHead: 'About', aboutUs: 'About Ecodemia', standards: 'Editorial standards',
       corrections: 'Corrections', vision: 'Vision', ownership: 'Ownership and funding', privacy: 'Privacy', terms: 'Terms of use', imprint: 'Imprint', support: 'Support us', supportShort: 'Support Us', service: 'Customer support', withdraw: 'Withdraw from contract',
@@ -43,7 +43,7 @@
     },
     de: {
       climate: 'Klima', wildlife: 'Tierwelt', energy: 'Energie', living: 'Leben', tech: 'Technologie', policy: 'Politik',
-      live: 'Aktuell', about: 'Über uns', home: 'Startseite', menu: 'Menü', close: 'Schließen',
+      live: 'Aktuell', deepdives: 'Deep Dives', deepDive: 'Deep Dive', about: 'Über uns', home: 'Startseite', menu: 'Menü', close: 'Schließen',
       tagline: 'Unabhängige, zweisprachige Berichterstattung über Klima, Natur und Energiewende. Jeder Artikel nennt seine Quellen.',
       sections: 'Rubriken', aboutHead: 'Über uns', aboutUs: 'Über Ecodemia', standards: 'Redaktionelle Standards',
       corrections: 'Korrekturen', vision: 'Vision', ownership: 'Eigentum und Finanzierung', privacy: 'Datenschutz', terms: 'Nutzungsbedingungen', imprint: 'Impressum', support: 'Unterstützen', supportShort: 'Unterstützen', service: 'Kundenservice', withdraw: 'Vertrag widerrufen',
@@ -86,6 +86,7 @@
     opts = opts || {};
     const parts = [];
     if (opts.kicker !== false) {} // kicker rendered separately
+    if (a.format === 'deep-dive' && opts.format !== false) parts.push('<span class="fmt">' + esc(t('deepDive')) + '</span>');
     if (a.updated) parts.push('<span>' + esc(t('updated')) + ' ' + esc(fmtDate(a.updated)) + '</span>');
     else parts.push('<span>' + esc(fmtDate(a.date)) + '</span>');
     if (opts.time !== false) parts.push('<span>' + esc(readTime(a)) + '</span>');
@@ -224,7 +225,7 @@
           '<p class="nl-note">' + esc(t('nlPrivacy')) + ' <a href="' + href('privacy') + '#newsletter">' + esc(t('privacy')) + '</a></p>' +
           '<p class="nl-msg" role="status" hidden></p></form></div>' +
         '<div><span class="label">' + esc(t('sections')) + '</span><ul>' +
-          SECTIONS.map(s => li(href(s), t(s))).join('') + li(href('live'), t('live')) +
+          SECTIONS.map(s => li(href(s), t(s))).join('') + li(href('live'), t('live')) + li(href('deepdives'), t('deepdives')) +
         '</ul></div>' +
         '<div><span class="label">' + esc(t('aboutHead')) + '</span><ul>' +
           li(href('about'), t('aboutUs')) + li(href('vision'), t('vision')) + li(href('about') + '#ownership', t('ownership')) +

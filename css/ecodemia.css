@@ -540,3 +540,11 @@ a:hover .photo img { transform: scale(1.03); }
 .voice-choice label:hover { border-color: var(--forest); }
 .voice-choice input:checked + label { border-color: var(--forest); background: var(--forest-soft); color: var(--forest-deep); box-shadow: inset 0 0 0 1px var(--forest); }
 .optin-note a { color: var(--forest); text-decoration: underline; }
+
+/* ── Deep Dives (format label, independent of the section) ──── */
+.meta .fmt { color: var(--forest); font-weight: 500; }
+.kicker a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.kicker a:hover { color: var(--forest); }
+.dd-page { --cat: var(--forest); }
+.dd-page .sec-head { grid-template-columns: minmax(0, 1fr); }
+.dd-page .sec-lead .kicker, .dd-page .list-item .kicker { display: block; margin-bottom: 8px; }
