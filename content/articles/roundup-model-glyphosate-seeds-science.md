@@ -39,7 +39,7 @@ body_de: |
 
   ## Das Unkraut schlägt zurück
 
-  Dass sich Unkräuter rasch anpassen, hatte Monsanto nicht erwartet. In seinem Antrag an das US-Agrarministerium für eine Roundup-Ready-Maislinie schrieb das Unternehmen im Jahr 2000, die Entwicklung von Unkrautresistenz gegen Glyphosat werde „voraussichtlich ein sehr seltenes Ereignis“ sein.[^8] Doch wer Jahr für Jahr dasselbe Herbizid spritzt, begünstigt die Unkräuter, die es überleben. Laut der International Herbicide-Resistant Weed Database sind weltweit 63 Unkrautarten gegen den Wirkmechanismus von Glyphosat resistent geworden; den ersten resistenten Palmer-Amarant (ein Unkraut aus der Familie der Fuchsschwanzgewächse) in den USA verzeichnete sie 2005.[^9]
+  Dass sich Unkräuter rasch anpassen, hatte Monsanto nicht erwartet. In seinem Antrag an das US-Agrarministerium für eine Roundup-Ready-Maislinie schrieb das Unternehmen im Jahr 2000, die Entwicklung von Unkrautresistenz gegen Glyphosat werde „voraussichtlich ein sehr seltenes Ereignis“ sein.[^8] Doch wer Jahr für Jahr dasselbe Herbizid spritzt, begünstigt die Unkräuter, die es überleben. Laut der International Herbicide-Resistant Weed Database sind weltweit 63 Unkrautarten gegen den Wirkmechanismus von Glyphosat resistent geworden.[^9]
 
   Die Antwort der Industrie bestand darin, Pflanzen zusätzlich gegen andere, ältere Herbizide tolerant zu machen, darunter Dicamba. Die US-Umweltbehörde EPA hält fest, dass frühere Dicamba-Anwendungen Umweltschäden verursacht haben („Past dicamba applications have caused environmental damage“). Dennoch hat sie drei Dicamba-Produkte zum Spritzen über Baumwolle und Sojabohnen zugelassen, beschränkt auf die Anbaujahre 2026 und 2027: „Dies ist keine dauerhafte Zulassung.“[^10]
 
@@ -143,7 +143,7 @@ Genetic engineering itself is not the main problem here. In 2016 a committee of 
 
 ## Weeds strike back
 
-Monsanto did not expect weeds to adapt quickly. In its 2000 application to the US Department of Agriculture for a Roundup Ready maize line, the company wrote that “the development of weed resistance to glyphosate is expected to be a very rare event”.[^8] But spraying one herbicide year after year selects for the weeds that survive it. According to the International Herbicide-Resistant Weed Database, 63 weed species around the world have become resistant to glyphosate's mode of action; the first resistant Palmer amaranth (a weed of the amaranth family) in the US was recorded in 2005.[^9]
+Monsanto did not expect weeds to adapt quickly. In its 2000 application to the US Department of Agriculture for a Roundup Ready maize line, the company wrote that “the development of weed resistance to glyphosate is expected to be a very rare event”.[^8] But spraying one herbicide year after year selects for the weeds that survive it. According to the International Herbicide-Resistant Weed Database, 63 weed species around the world have become resistant to glyphosate's mode of action.[^9]
 
 The industry's answer was to engineer crops that tolerate other, older herbicides as well, among them dicamba. The US Environmental Protection Agency (EPA) states that “Past dicamba applications have caused environmental damage”. It has nevertheless approved three dicamba products for spraying over cotton and soybeans, limited to the 2026 and 2027 growing seasons: “This is not a permanent registration.”[^10]
 
