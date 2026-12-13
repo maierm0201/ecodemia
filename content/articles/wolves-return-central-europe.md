@@ -6,13 +6,16 @@ subtitle: "Twenty-five years after the first pack made Lusatia its home, the wol
 subtitle_de: "Ein Vierteljahrhundert, nachdem sich das erste Rudel in der Lausitz niedergelassen hat, fällt der Wolf unter das deutsche Jagdrecht. Was 2026 anders geworden ist, was die Zahlen zeigen und was die Wissenschaft über die Wirkung des Wolfs auf den Wald weiß."
 date: 2026-11-21
 checked: 2026-11-25
+updated: 2026-12-13
+update_note: "Updated with the DBBW's official wolf monitoring figures for 2025/26, published on 20 November 2026."
+update_note_de: "Aktualisiert mit den amtlichen Monitoringzahlen der DBBW für 2025/26, veröffentlicht am 20. November 2026."
 key_facts: |
   - Hunting law has governed wolf culls in Germany since 2 April 2026, while EU law keeps the wolf protected
-  - The DBBW count for 2024/25 found 219 packs, 43 pairs and 14 territorial single wolves
+  - The DBBW count for 2025/26 confirmed 288 territories: 238 packs, 38 pairs and 12 territorial single wolves
   - Evidence that wolves help forests regenerate comes mostly from Poland and is largely lacking for Germany
 key_facts_de: |
   - Wann in Deutschland Wölfe getötet werden dürfen, regelt seit 2. April 2026 das Jagdrecht; das EU-Recht schützt den Wolf weiterhin
-  - Die DBBW zählte 2024/25 insgesamt 219 Rudel, 43 Paare und 14 sesshafte Einzeltiere
+  - Die DBBW bestätigte für 2025/26 insgesamt 288 Territorien: 238 Rudel, 38 Paare und 12 territoriale Einzeltiere
   - Hinweise, dass Wölfe das Nachwachsen von Wäldern fördern, kommen überwiegend aus Polen; für Deutschland gibt es sie kaum
 category: wildlife
 cover_image: /assets/images/grey-wolf-quartl.jpg
@@ -24,7 +27,7 @@ excerpt: "Hunting law has governed the culling of wolves in Germany since 2 Apri
 excerpt_de: "Wann in Deutschland Wölfe getötet werden dürfen, bestimmt seit dem 2. April 2026 das Jagdrecht. Das EU-Recht schützt den Wolf weiterhin, doch die Länder dürfen die Bestände jetzt regulieren. Regeln, Zahlen und der Stand der Forschung."
 seo_title: "Wolves in Germany: What Changed Under the New Hunting Law"
 seo_title_de: "Wolf in Deutschland: Was das neue Jagdrecht ändert"
-seo_description: "Since 2 April 2026, hunting law has governed wolf culls in Germany, while EU law still protects the wolf. The rules, 219 packs and the evidence."
+seo_description: "Since 2 April 2026, hunting law has governed wolf culls in Germany, while EU law still protects the wolf. The rules, 238 packs and the evidence."
 seo_description_de: "Seit 2. April 2026 regelt in Deutschland das Jagdrecht, wann Wölfe getötet werden dürfen. Das EU-Recht schützt den Wolf weiter. Regeln, Zahlen, Forschung."
 body_de: |
   In der Muskauer Heide in der Lausitz zog im Jahr 2000 ein Wolfsrudel Junge auf, zum ersten Mal seit mehr als 150 Jahren in Deutschland. Inzwischen lebt der Wolf in weiten Teilen des Landes. Darauf hat die Politik 2026 reagiert, und das von Grund auf.
@@ -43,7 +46,11 @@ body_de: |
 
   ## Die Zahlen
 
-  Im Monitoringjahr 2024/25 kam die Dokumentations- und Beratungsstelle des Bundes zum Thema Wolf (DBBW) auf **219 Rudel, 43 Paare und 14 sesshafte Einzeltiere**.[^3] Die meisten Territorien gibt es in Niedersachsen und Brandenburg.[^3] Erfasst werden Territorien und nicht einzelne Tiere: Wo schon ein Rudel lebt, lässt sich kein weiteres nieder. Laut Bundesumweltministerium steigt durch die Ausbreitung deshalb nicht die Dichte, vielmehr werden neue Gebiete besiedelt.[^1]
+  Im Monitoringjahr 2025/26 (1. Mai 2025 bis 30. April 2026) haben die Bundesländer laut der Dokumentations- und Beratungsstelle des Bundes zum Thema Wolf (DBBW) **288 Territorien bestätigt: 238 Rudel, 38 Paare und 12 territoriale Einzeltiere**.[^3] Die meisten Territorien gab es in Brandenburg (64) und Niedersachsen (62), gefolgt von Sachsen (48), Sachsen-Anhalt (40) und Mecklenburg-Vorpommern (32).[^3] In den bestätigten Territorien lebten mindestens 1.682 Wölfe (Stand 17. November 2026), darunter 818 Welpen.[^3]
+
+  Im zweiten Jahr in Folge sind die Zahlen nur wenig gestiegen. Für den Vergleich zieht die DBBW den Wissensstand vom Herbst 2025 heran: Damals waren für 2024/25 insgesamt 276 Territorien bestätigt (219 Rudel, 43 Paare und 14 Einzeltiere). Gemessen daran stieg die Zahl der Territorien nur um 12, also um 4 %.[^3] Durch spätere Erkenntnisse ist die Zahl für 2024/25 inzwischen auf 300 Territorien gestiegen, vor allem weil nachträglich mehr Paare nachgewiesen wurden; auch die Zahl für 2025/26 wird nach Erwartung der DBBW noch leicht steigen.[^3] Das Gebiet, in dem Wölfe vorkommen, hat sich um etwa 7 % vergrößert.[^3]
+
+  Die Zählung beruht auf Territorien: Wo schon ein Rudel lebt, lässt sich kein weiteres nieder. Laut Bundesumweltministerium steigt durch die Ausbreitung deshalb nicht die Dichte, vielmehr werden neue Gebiete besiedelt.[^1] Nach Angaben der DBBW schließen sich in den bekannten Regionen Lücken, und im Süden und Westen des Landes etablieren sich Wölfe auch in neuen Gebieten.[^3]
 
   ## Der Konflikt auf der Weide
 
@@ -59,7 +66,7 @@ body_de: |
 
   ---
 
-  **Quellen:** [Bundesumweltministerium: Der Wolf in Deutschland](https://www.bundesumweltministerium.de/themen/natur-biologische-vielfalt-arten/artenschutz/nationaler-artenschutz/der-wolf-in-deutschland/) · [DBBW: Wolfsterritorien in Deutschland](https://dbb-wolf.de/wolf-occurrence/confirmed-territories/summary) · [Nordkurier: DBBW-Zahlen 2024/25](https://www.nordkurier.de/regional/brandenburg/brandenburg-zaehlt-rueckgang-bei-wolfsfamilien-und-territorien-4095196) · [EuroNatur: Europa schwächt den Wolfsschutz](https://www.euronatur.org/en/what-we-do/bear-wolf-lynx/news/europe-weakens-wolf-protection) · [LTO: Änderung des Bundesjagdgesetzes](https://www.lto.de/recht/nachrichten/n/bundestag-aenderung-bjagdg-wolf-jagd-landwirte-gruene-linke-afd) · [Kuijper et al.: Landscape of fear in Białowieża](https://research.wur.nl/en/publications/landscape-of-fear-in-europe-wolves-affect-spatial-patterns-of-ung) · [van Ginkel et al. 2018, Ecosystems](https://link.springer.com/article/10.1007/s10021-018-0263-z) · [BUND: Forderungen zum Herdenschutz (2025)](https://www.bund.net/fileadmin/user_upload_bund/publikationen/tiere_und_pflanzen/forderungen-appell-herdenschutz-massnahmen-weidetiere-wolf-bund-2025.pdf)
+  **Quellen:** [Bundesumweltministerium: Der Wolf in Deutschland](https://www.bundesumweltministerium.de/themen/natur-biologische-vielfalt-arten/artenschutz/nationaler-artenschutz/der-wolf-in-deutschland/) · [DBBW: Wolfsterritorien in Deutschland](https://dbb-wolf.de/wolf-occurrence/confirmed-territories/summary) · [DBBW: Amtliche Monitoringdaten 2025/26](https://www.dbb-wolf.de/Wolfsvorkommen/amtliche-monitoringdaten) · [EuroNatur: Europa schwächt den Wolfsschutz](https://www.euronatur.org/en/what-we-do/bear-wolf-lynx/news/europe-weakens-wolf-protection) · [LTO: Änderung des Bundesjagdgesetzes](https://www.lto.de/recht/nachrichten/n/bundestag-aenderung-bjagdg-wolf-jagd-landwirte-gruene-linke-afd) · [Kuijper et al.: Landscape of fear in Białowieża](https://research.wur.nl/en/publications/landscape-of-fear-in-europe-wolves-affect-spatial-patterns-of-ung) · [van Ginkel et al. 2018, Ecosystems](https://link.springer.com/article/10.1007/s10021-018-0263-z) · [BUND: Forderungen zum Herdenschutz (2025)](https://www.bund.net/fileadmin/user_upload_bund/publikationen/tiere_und_pflanzen/forderungen-appell-herdenschutz-massnahmen-weidetiere-wolf-bund-2025.pdf)
 ---
 In the Muskau Heath in Lusatia, a wolf pack raised pups in 2000, the first time in more than 150 years that this had happened in Germany. Wolves now live across much of the country. In 2026, politicians responded to that, and from the ground up.
 
@@ -77,7 +84,11 @@ What matters is that the wolf is still a protected species under the EU Habitats
 
 ## The Numbers
 
-In the 2024/25 monitoring year, the Federal Documentation and Advice Centre on Wolves (DBBW) recorded **219 packs, 43 pairs and 14 territorial single wolves**.[^3] Lower Saxony and Brandenburg have the most territories.[^3] The count is of territories rather than individual animals: a second pack does not settle where one already lives. The Federal Environment Ministry says that is why the spread results in new areas being settled, not in higher densities.[^1]
+In the 2025/26 monitoring year (1 May 2025 to 30 April 2026), the federal states confirmed **288 territories: 238 packs, 38 pairs and 12 territorial single wolves**, according to the Federal Documentation and Advice Centre on Wolves (DBBW).[^3] Brandenburg (64) and Lower Saxony (62) had the most territories, followed by Saxony (48), Saxony-Anhalt (40) and Mecklenburg-Western Pomerania (32).[^3] At least 1,682 wolves lived in the confirmed territories (as of 17 November 2026), 818 of them pups.[^3]
+
+For the second year running, the numbers rose only slightly. The DBBW compares them with what was known in autumn 2025, when 276 territories had been confirmed for 2024/25 (219 packs, 43 pairs and 14 single wolves). On that basis, the number of territories rose by only 12, or 4%.[^3] Later findings have since raised the 2024/25 count to 300 territories, mainly because more pairs were confirmed after the fact, and the DBBW expects the 2025/26 figure to rise slightly as well.[^3] The area where wolves occur grew by about 7%.[^3]
+
+The count is based on territories: a second pack does not settle where one already lives. The Federal Environment Ministry says that is why the spread results in new areas being settled, not in higher densities.[^1] The DBBW says gaps are closing in the regions wolves already occupy, and wolves are also establishing themselves in new areas in the south and west of the country.[^3]
 
 ## Conflict in the Pasture
 
@@ -93,4 +104,4 @@ So whether wolves change German forests is not settled. One thing is clear: how 
 
 ---
 
-**Sources:** [German Environment Ministry: the wolf in Germany](https://www.bundesumweltministerium.de/themen/natur-biologische-vielfalt-arten/artenschutz/nationaler-artenschutz/der-wolf-in-deutschland/) · [DBBW: wolf territories in Germany](https://dbb-wolf.de/wolf-occurrence/confirmed-territories/summary) · [Nordkurier: DBBW figures for 2024/25](https://www.nordkurier.de/regional/brandenburg/brandenburg-zaehlt-rueckgang-bei-wolfsfamilien-und-territorien-4095196) · [EuroNatur: Europe weakens wolf protection](https://www.euronatur.org/en/what-we-do/bear-wolf-lynx/news/europe-weakens-wolf-protection) · [LTO: amendment of the Federal Hunting Act](https://www.lto.de/recht/nachrichten/n/bundestag-aenderung-bjagdg-wolf-jagd-landwirte-gruene-linke-afd) · [Kuijper et al.: landscape of fear in Białowieża](https://research.wur.nl/en/publications/landscape-of-fear-in-europe-wolves-affect-spatial-patterns-of-ung) · [van Ginkel et al. 2018, Ecosystems](https://link.springer.com/article/10.1007/s10021-018-0263-z) · [BUND: demands on herd protection (2025)](https://www.bund.net/fileadmin/user_upload_bund/publikationen/tiere_und_pflanzen/forderungen-appell-herdenschutz-massnahmen-weidetiere-wolf-bund-2025.pdf)
+**Sources:** [German Environment Ministry: the wolf in Germany](https://www.bundesumweltministerium.de/themen/natur-biologische-vielfalt-arten/artenschutz/nationaler-artenschutz/der-wolf-in-deutschland/) · [DBBW: wolf territories in Germany](https://dbb-wolf.de/wolf-occurrence/confirmed-territories/summary) · [DBBW: official monitoring data 2025/26](https://www.dbb-wolf.de/Wolfsvorkommen/amtliche-monitoringdaten) · [EuroNatur: Europe weakens wolf protection](https://www.euronatur.org/en/what-we-do/bear-wolf-lynx/news/europe-weakens-wolf-protection) · [LTO: amendment of the Federal Hunting Act](https://www.lto.de/recht/nachrichten/n/bundestag-aenderung-bjagdg-wolf-jagd-landwirte-gruene-linke-afd) · [Kuijper et al.: landscape of fear in Białowieża](https://research.wur.nl/en/publications/landscape-of-fear-in-europe-wolves-affect-spatial-patterns-of-ung) · [van Ginkel et al. 2018, Ecosystems](https://link.springer.com/article/10.1007/s10021-018-0263-z) · [BUND: demands on herd protection (2025)](https://www.bund.net/fileadmin/user_upload_bund/publikationen/tiere_und_pflanzen/forderungen-appell-herdenschutz-massnahmen-weidetiere-wolf-bund-2025.pdf)
