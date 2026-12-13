@@ -29,6 +29,28 @@
       "source": "/datenschutz",
       "destination": "/de/datenschutz",
       "permanent": true
+    },
+    {
+      "source": "/environmental_news_homepage/code(\\.html)?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/support_mobile/code(\\.html)?",
+      "destination": "/support",
+      "permanent": true
+    },
+    {
+      "source": "/article_view/code(\\.html)?",
+      "has": [
+        {
+          "type": "query",
+          "key": "slug",
+          "value": "(?<slug>[a-z0-9-]+)"
+        }
+      ],
+      "destination": "/article/:slug",
+      "permanent": true
     }
   ],
   "rewrites": [
