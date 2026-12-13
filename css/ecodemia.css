@@ -485,6 +485,10 @@ a:hover .photo img { transform: scale(1.03); }
 .prose .founder { float: right; width: 148px; margin: 0 0 12px 28px; }
 [data-page="about"] .founder { margin-top: 53px; }
 .prose .founder img { width: 100%; height: auto; border-radius: 3px; }
+.prose .art-fig { margin: 1.8em 0; }
+.prose .art-fig img { width: 100%; height: auto; border-radius: 2px; background: #fff; }
+.prose .art-fig figcaption { font: 400 12px/1.5 var(--f-data); color: var(--sub); margin-top: 8px; }
+.prose .art-fig figcaption a { color: inherit; }
 .prose .founder figcaption { font: 600 14px/1.3 var(--f-head); color: var(--sub); margin-top: 8px; }
 .prose .founder ~ h2 { clear: right; }
 .prose .founder + h2 { clear: none; }
