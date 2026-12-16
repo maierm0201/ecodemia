@@ -6,9 +6,9 @@ subtitle: "The environment committee of the European Parliament is pushing for a
 subtitle_de: "Der Umweltausschuss des Europaparlaments setzt auf ein Ziel unter 100 Prozent für 2035, auf Gutschriften für grünen Stahl und auf den Null-Emissions-Status für Autos mit E-Fuels. Das Plenum entscheidet im Dezember."
 date: 2026-11-18
 checked: 2026-11-25
-updated: 2026-12-06
-update_note: "Clarified that the targets apply to carmakers' new cars and vans, and corrected the description of the next legislative steps, which now cites a source (6 December)."
-update_note_de: "Präzisiert, dass die Ziele für neue Pkw und Transporter der Hersteller gelten; die Beschreibung der nächsten Gesetzgebungsschritte wurde korrigiert und mit einer Quelle belegt (6. Dezember)."
+updated: 2026-12-16
+update_note: "Added a source and figures on the cost and production capacity of e-fuels (16 December). Clarified that the targets apply to carmakers' new cars and vans, and corrected the description of the next legislative steps, which now cites a source (6 December)."
+update_note_de: "Quelle und Zahlen zu Kosten und Produktionskapazitäten von E-Fuels ergänzt (16. Dezember). Präzisiert, dass die Ziele für neue Pkw und Transporter der Hersteller gelten; die Beschreibung der nächsten Gesetzgebungsschritte wurde korrigiert und mit einer Quelle belegt (6. Dezember)."
 key_facts: |
   - By 48 votes to 30, the European Parliament's environment committee backed lowering the binding 2035 CO₂ target for new cars to 87.5 %
   - Cars that run solely on renewable or low-carbon fuels would be treated as zero-emission
@@ -52,7 +52,7 @@ body_de: |
   Von Kritikern kommen vor allem drei Einwände:
 
   1. **Timing:** Der Markt entwickelt sich derzeit in die Gegenrichtung. Nach Zahlen der Organisation Transport & Environment (T&E) machten reine E-Autos von Januar bis August 2026 **22 Prozent** der Neuzulassungen in der EU aus, sechs Punkte mehr als im Vorjahr. T&E zufolge lenkt die Ölkrise Käufer zum Elektroauto. Mit dem Ansatz des Ausschusses würde der E-Auto-Anteil laut den Berechnungen der Organisation 2030 bei 22 Prozent verharren, anstatt auf 47 Prozent zu wachsen.[^4]
-  2. **Das E-Fuel-Schlupfloch:** Synthetische Kraftstoffe sind teuer, und es gibt nur begrenzte Produktionskapazitäten. Offen ist außerdem, wie man verhindern will, dass Autos mit Zulassung für erneuerbare Kraftstoffe fossiles Benzin oder fossilen Diesel tanken.
+  2. **Das E-Fuel-Schlupfloch:** Synthetische Kraftstoffe sind teuer, und es gibt nur begrenzte Produktionskapazitäten. Nach Angaben des Thinktanks FÖS kostete ein Liter E-Benzin im Februar 2025 über 3,50 Euro, Benzin dagegen unter 2 Euro; die wenigen bestehenden Produktionsanlagen sind meist Demonstrationsprojekte.[^6] Offen ist außerdem, wie man verhindern will, dass Autos mit Zulassung für erneuerbare Kraftstoffe fossiles Benzin oder fossilen Diesel tanken.
   3. **Planungssicherheit:** Autohersteller, Zulieferer und Betreiber von Ladeinfrastruktur haben im Vertrauen auf das 100-Prozent-Ziel investiert. Mit jeder Aufweichung entsteht der Eindruck, Ziele seien verhandelbar.
 
   ## Wie es weitergeht
@@ -68,7 +68,7 @@ body_de: |
 
   ---
 
-  **Quellen:** [Europäisches Parlament, Pressemitteilung zum ENVI-Votum (via EuropaWire)](https://news.europawire.eu/european-parliament-envi-committee-backs-revised-eu-car-and-van-co2-targets-and-clean-vehicle-incentives/eu-press-release/2026/11/05/15/47/04/186278/) · [electrive: Umweltausschuss lockert CO₂-Regeln](https://www.electrive.com/2026/11/05/eu-parliament-environment-committee-votes-to-relax-co2-rules/) · [Eunews: Ausschuss senkt CO₂-Ziel](https://www.eunews.it/en/2026/11/04/parliament-gives-initial-approval-to-the-backtracking-on-the-ban-on-internal-combustion-engines-from-2035/) · [Transport & Environment: EV-Fortschrittsbericht](https://www.transportenvironment.org/articles/ev-progress-report-dont-stop-me-now-the-ev-transition-is-delivering) · [Europäisches Parlament: interinstitutionelle Verhandlungen (Triloge)](https://www.europarl.europa.eu/olp/en/interinstitutional-negotiations)
+  **Quellen:** [Europäisches Parlament, Pressemitteilung zum ENVI-Votum (via EuropaWire)](https://news.europawire.eu/european-parliament-envi-committee-backs-revised-eu-car-and-van-co2-targets-and-clean-vehicle-incentives/eu-press-release/2026/11/05/15/47/04/186278/) · [electrive: Umweltausschuss lockert CO₂-Regeln](https://www.electrive.com/2026/11/05/eu-parliament-environment-committee-votes-to-relax-co2-rules/) · [Eunews: Ausschuss senkt CO₂-Ziel](https://www.eunews.it/en/2026/11/04/parliament-gives-initial-approval-to-the-backtracking-on-the-ban-on-internal-combustion-engines-from-2035/) · [Transport & Environment: EV-Fortschrittsbericht](https://www.transportenvironment.org/articles/ev-progress-report-dont-stop-me-now-the-ev-transition-is-delivering) · [Europäisches Parlament: interinstitutionelle Verhandlungen (Triloge)](https://www.europarl.europa.eu/olp/en/interinstitutional-negotiations) · [FÖS: E-Fuels und ihre Grenzen – keine Alternative zum Verbrenner-Aus (Factsheet, Feb. 2025)](https://foes.de/publikationen/2025/2025-02_Factsheet-eFuels.pdf)
 ---
 A flagship of the European Green Deal was the plan that, from 2035, the EU would only register new cars with zero CO₂ emissions. That line is now giving way. On 4 November, the environment committee of the European Parliament (ENVI) voted **48 to 30, with two abstentions**, in favour of a significant loosening.[^1]
 
@@ -92,7 +92,7 @@ Rapporteur Massimiliano Salini (EPP, Italy) describes the agreement as "a turnin
 Critics mainly make three arguments:
 
 1. **Timing:** The market is currently heading in the opposite direction. Figures from the campaign group Transport & Environment (T&E) show that battery-electric cars accounted for **22 percent** of new registrations in the EU from January to August 2026, six points more than a year before. According to T&E, the oil crisis is steering buyers towards electric cars. The group calculates that the committee's approach would leave the electric share stuck at 22 percent in 2030 rather than growing to 47 percent.[^4]
-2. **The e-fuel loophole:** Synthetic fuels are costly, and there is only limited capacity to produce them. It is also unresolved how cars certified for renewable fuels would be prevented from tanking up on fossil petrol or diesel.
+2. **The e-fuel loophole:** Synthetic fuels are costly, and there is only limited capacity to produce them. According to the think tank FÖS, a litre of e-petrol cost more than 3.50 euros in February 2025, against less than 2 euros for petrol, and the few existing production plants are mostly demonstration projects.[^6] It is also unresolved how cars certified for renewable fuels would be prevented from tanking up on fossil petrol or diesel.
 3. **Planning certainty:** Carmakers, suppliers and operators of charging networks made their investments on the strength of the 100 percent target. Each weakening sends the message that targets are up for negotiation.
 
 ## What Happens Next
@@ -108,4 +108,4 @@ Car buyers will notice little change for now. But December's vote will send an i
 
 ---
 
-**Sources:** [European Parliament press release on the ENVI vote (via EuropaWire)](https://news.europawire.eu/european-parliament-envi-committee-backs-revised-eu-car-and-van-co2-targets-and-clean-vehicle-incentives/eu-press-release/2026/11/05/15/47/04/186278/) · [electrive: environment committee relaxes CO₂ rules](https://www.electrive.com/2026/11/05/eu-parliament-environment-committee-votes-to-relax-co2-rules/) · [Eunews: committee scales back CO₂ target](https://www.eunews.it/en/2026/11/04/parliament-gives-initial-approval-to-the-backtracking-on-the-ban-on-internal-combustion-engines-from-2035/) · [Transport & Environment: EV progress report](https://www.transportenvironment.org/articles/ev-progress-report-dont-stop-me-now-the-ev-transition-is-delivering) · [European Parliament: interinstitutional negotiations (trilogues)](https://www.europarl.europa.eu/olp/en/interinstitutional-negotiations)
+**Sources:** [European Parliament press release on the ENVI vote (via EuropaWire)](https://news.europawire.eu/european-parliament-envi-committee-backs-revised-eu-car-and-van-co2-targets-and-clean-vehicle-incentives/eu-press-release/2026/11/05/15/47/04/186278/) · [electrive: environment committee relaxes CO₂ rules](https://www.electrive.com/2026/11/05/eu-parliament-environment-committee-votes-to-relax-co2-rules/) · [Eunews: committee scales back CO₂ target](https://www.eunews.it/en/2026/11/04/parliament-gives-initial-approval-to-the-backtracking-on-the-ban-on-internal-combustion-engines-from-2035/) · [Transport & Environment: EV progress report](https://www.transportenvironment.org/articles/ev-progress-report-dont-stop-me-now-the-ev-transition-is-delivering) · [European Parliament: interinstitutional negotiations (trilogues)](https://www.europarl.europa.eu/olp/en/interinstitutional-negotiations) · [FÖS: e-fuels and their limits (factsheet, in German, Feb 2025)](https://foes.de/publikationen/2025/2025-02_Factsheet-eFuels.pdf)
