@@ -2,20 +2,20 @@
 type: Article
 title: "Deforestation-Free From 30 December: The EU's Forest Law Finally Applies"
 title_de: "Entwaldungsfrei ab 30. Dezember: Das EU-Waldgesetz gilt endlich"
-subtitle: "Postponed twice, the EU Deforestation Regulation will apply to large companies from the end of the year. What it demands, which parts were simplified, and what it means for coffee, chocolate and furniture."
-subtitle_de: "Zweimal wurde sie verschoben, zum Jahresende gilt die EU-Entwaldungsverordnung nun für große Unternehmen. Was sie fordert, wo sie vereinfacht wurde und was das für Kaffee, Schokolade und Möbel bedeutet."
+subtitle: "Postponed twice, the EU Deforestation Regulation applies to large and medium-sized companies from 30 December 2026. What it demands, which parts were simplified, and what it means for coffee, chocolate and furniture."
+subtitle_de: "Zweimal wurde sie verschoben, ab dem 30. Dezember 2026 gilt die EU-Entwaldungsverordnung für große und mittlere Unternehmen. Was sie fordert, wo sie vereinfacht wurde und was das für Kaffee, Schokolade und Möbel bedeutet."
 date: 2026-11-18
 checked: 2026-12-08
-updated: 2026-12-19
-update_note: "Added the Commission's confirmation of the start date, two new databases, Germany's implementing law and the effect on Swiss timber exporters (19 December). Updated the section on changes since 2023: cattle hides, skins and leather are now formally out of scope under Delegated Regulation (EU) 2026/2102, which also brings soluble coffee and some palm-oil derivatives in from 30 December 2027 (8 December)."
-update_note_de: "Bestätigung des Starttermins durch die Kommission, zwei neue Datenbanken, das deutsche Durchführungsgesetz und die Folgen für Schweizer Holzexporteure ergänzt (19. Dezember). Abschnitt zu den Änderungen seit 2023 aktualisiert: Häute, Felle und Leder von Rindern fallen nach der Delegierten Verordnung (EU) 2026/2102 nun endgültig heraus; löslicher Kaffee und bestimmte Palmöl-Derivate kommen ab 30. Dezember 2027 hinzu (8. Dezember)."
+updated: 2026-12-28
+update_note: "Corrected the key fact on small companies: the 30 June 2027 date does not apply to micro and small firms in the wood sector already covered by the old EU Timber Regulation, which must comply from 30 December 2026. Reworded the subtitle and summary so they hold before and after 30 December (28 December). Added the Commission's confirmation of the start date, two new databases, Germany's implementing law and the effect on Swiss timber exporters (19 December). Updated the section on changes since 2023: cattle hides, skins and leather are now formally out of scope under Delegated Regulation (EU) 2026/2102, which also brings soluble coffee and some palm-oil derivatives in from 30 December 2027 (8 December)."
+update_note_de: "Kernfakt zu kleinen Unternehmen korrigiert: Der 30. Juni 2027 gilt nicht für Kleinst- und Kleinunternehmen im Holzsektor, die schon unter die alte EU-Holzhandelsverordnung fielen; sie müssen die Regeln ab dem 30. Dezember 2026 einhalten. Unterzeile und Kurztext so umformuliert, dass sie vor und nach dem 30. Dezember stimmen (28. Dezember). Bestätigung des Starttermins durch die Kommission, zwei neue Datenbanken, das deutsche Durchführungsgesetz und die Folgen für Schweizer Holzexporteure ergänzt (19. Dezember). Abschnitt zu den Änderungen seit 2023 aktualisiert: Häute, Felle und Leder von Rindern fallen nach der Delegierten Verordnung (EU) 2026/2102 nun endgültig heraus; löslicher Kaffee und bestimmte Palmöl-Derivate kommen ab 30. Dezember 2027 hinzu (8. Dezember)."
 key_facts: |
   - Starting 30 December 2026, large and medium companies may sell cattle, cocoa, coffee, palm oil, rubber, soy and wood products only if they are deforestation-free since 2020
-  - For micro and small companies, the date is 30 June 2027
+  - Micro and small companies must comply from 30 June 2027, unless they are wood-sector firms already covered by the old EU Timber Regulation
   - According to the Commission's estimate, its simplifications reduce compliance costs by about 75 %
 key_facts_de: |
   - Große und mittlere Unternehmen dürfen ab 30. Dezember 2026 Rinder, Kakao, Kaffee, Palmöl, Kautschuk, Soja und Holz nur noch verkaufen, wenn dafür seit 2020 kein Wald gerodet wurde
-  - Für Kleinst- und Kleinunternehmen ist der 30. Juni 2027 der Stichtag
+  - Kleinst- und Kleinunternehmen müssen die Regeln ab dem 30. Juni 2027 einhalten, sofern sie nicht als Holzunternehmen schon unter die alte EU-Holzhandelsverordnung fielen
   - Nach Schätzung der Kommission verringern die Vereinfachungen die Kosten um rund 75 %
 category: policy
 cover_image: /assets/images/rondonia-fire-aerial-bruno-kelly.jpg
@@ -23,7 +23,7 @@ cover_alt: "Aerial view of a fire burning at the edge of rainforest next to past
 cover_alt_de: "Luftaufnahme eines Feuers am Rand des Regenwalds neben Weideland in Rondônia, Brasilien"
 cover_credit: "Fire at the edge of the forest near the Jacundá National Forest, Rondônia, Brazil, August 2020. Photo: Bruno Kelly / Amazônia Real, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SOBREVVO_EM_RONDONIA_DIA_07-08-2020_%28FOTO_BRUNO_KELLY%29_%2835%29_%2850224380121%29.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)"
 cover_credit_de: "Feuer am Waldrand nahe dem Nationalwald Jacundá, Rondônia, Brasilien, August 2020. Foto: Bruno Kelly / Amazônia Real, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SOBREVVO_EM_RONDONIA_DIA_07-08-2020_%28FOTO_BRUNO_KELLY%29_%2835%29_%2850224380121%29.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)"
-excerpt: "Only if they did not come from land deforested after 2020 may coffee, cocoa, soy, palm oil, beef, rubber and wood enter the EU market. An overview of the rules that take effect on 30 December."
+excerpt: "Only if they did not come from land deforested after 2020 may coffee, cocoa, soy, palm oil, beef, rubber and wood enter the EU market. An overview of the rules that apply from 30 December."
 excerpt_de: "In die EU dürfen Kaffee, Kakao, Soja, Palmöl, Rindfleisch, Kautschuk und Holz nur noch, wenn dafür nach 2020 kein Wald gerodet wurde. Die Regeln, die ab 30. Dezember gelten, im Überblick."
 seo_title: "EU Deforestation Regulation (EUDR): Rules From 30 December"
 seo_title_de: "EUDR: EU-Entwaldungsverordnung gilt ab 30. Dezember 2026"
