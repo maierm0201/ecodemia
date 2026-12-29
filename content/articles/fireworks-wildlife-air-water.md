@@ -14,7 +14,7 @@ key_facts_de: |
   - Besenderte Gänse flogen in der Silvesternacht im Mittel 5 bis 16 km weiter und 40 bis 150 m höher als in den Nächten davor, manche bis zu 500 km ohne Pause (Max-Planck-Institut für Verhaltensbiologie)
   - Feuerwerk setzt in Deutschland jährlich rund 2.170 Tonnen Feinstaub (PM10) frei, rund 75 % davon in der Silvesternacht; rund 1.000 Mikrogramm pro Kubikmeter sind in Großstädten in der ersten Stunde des Jahres keine Ausnahme, das städtische Jahresmittel liegt bei circa 15 (UBA)
   - Im Oberflächenwasser am Mount Rushmore erreichte Perchlorat nach jahrelangen Feuerwerken bis zu 54 Mikrogramm pro Liter, an Vergleichsstellen außerhalb des Parks weniger als 0,2 (USGS)
-category: wildlife
+category: living
 cover_image: /assets/images/fireworks-litter-munich-wikitarisch.jpg
 cover_alt: "Spent firework batteries, rocket sticks and packaging lie piled around a litter bin on a path beside a lawn"
 cover_alt_de: "Abgebrannte Feuerwerksbatterien, Raketenstäbe und Verpackungen liegen rund um einen Mülleimer auf einem Weg neben einer Wiese"
