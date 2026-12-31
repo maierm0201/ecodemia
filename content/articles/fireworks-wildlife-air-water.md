@@ -73,6 +73,8 @@ body_de: |
 
   „Um den Vögeln einen sicheren Raum zu bieten, sollte privates Feuerwerk in der Nähe von Nationalparks, Vogelschutzgebieten und anderen wichtigen Rastplätzen von Vögeln verboten werden“, sagte Bart Nolet vom Niederländischen Institut für Ökologie, Letztautor der Gänsestudie.[^5] Ökologisches Feuerwerk gibt es laut UBA derzeit nicht, und „rauchfreie“ Produkte setzen sogar noch kleinere Partikel frei. Als feinstaubfreie Alternativen nennt die Behörde druckgasbetriebene Konfettikanonen sowie Drohnen- und Lasershows.[^8] Auch Drohnenshows können schiefgehen: Bei einer Show in Orlando, Florida, stießen im Dezember 2024 mehrere Drohnen zusammen und fielen in die Menge. Ein siebenjähriger Junge musste am Herzen notoperiert werden, wie seine Eltern CBS News sagten.[^18]
 
+  Womit Städte und Gemeinden das Feuerwerk ersetzen, von der Grazer Wassershow bis zu Drohnenshows, zeigt [unser zweiter Artikel](/de/artikel/fireworks-alternatives-water-lasers-drones).
+
 
 
 
@@ -127,6 +129,8 @@ Under EU rules, fireworks may reach no more than 120 dB(AI) at the safety distan
 ## Alternatives
 
 “In order to provide a safe space for the birds, recreational fireworks should be banned from areas near national parks, bird sanctuaries, and other important bird resting places,” said Bart Nolet of the Netherlands Institute of Ecology, the geese study’s final author.[^5] At the moment there is no ecological firework, says the UBA, and “smoke-free” products give off even smaller particles. The agency lists confetti cannons powered by compressed gas, drone shows and laser shows as alternatives without particulate matter.[^8] Drone shows can go wrong too: in Orlando, Florida, in December 2024, several drones collided and fell into the crowd, and a 7-year-old boy needed emergency heart surgery, his parents told CBS News.[^18]
+
+What towns and cities use instead, from Graz’s water show to drone shows, is the subject of [our second article](/article/fireworks-alternatives-water-lasers-drones).
 
 
 
